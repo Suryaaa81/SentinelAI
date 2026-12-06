@@ -9,3 +9,9 @@ Public hosting is future work. For a private demo on another workstation, use th
 For the native patch workflow, build the image with docker compose build, then run the Python server on the host with --demo. Use the config scenario and approve its fixture validation. The host process talks to Docker and passes only the proposed fixture JSON on stdin. The normal Compose service deliberately has no Docker socket.
 
 For optional local reranking, start Ollama separately and set SENTINEL_OLLAMA_MODEL to a locally installed model name before starting SentinelAI. The standard investigation path works without that setting.
+
+## Hosted demonstration
+
+The Docker image honors PORT. Set SENTINEL_HOSTED=1 and a random SENTINEL_TOKEN of at least 24 characters. Publish it through the host's HTTPS endpoint. The browser prompts for username operator and the token as the password. Readiness and health remain unauthenticated for platform probes. Hosted evaluation uses the recorded benchmark if no new evaluation has been run.
+
+The Render Blueprint selects the free Docker web service and generates a token. Retrieve it from the service's Environment page. SQLite data on Render Free resets on restart or redeploy. Use this configuration for a demo rather than operational incident records.

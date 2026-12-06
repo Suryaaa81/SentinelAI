@@ -1,5 +1,6 @@
 from pathlib import Path
 from unittest.mock import patch
+import base64
 import io
 import json
 import random
@@ -182,6 +183,38 @@ class HttpTests(unittest.TestCase):
                     self.request(path, body, authorized)
                 self.assertEqual(raised.exception.code, code)
 
+
+
+class HostedHttpTests(HttpTests):
+    def setUp(self):
+        directory = tempfile.TemporaryDirectory()
+        self.addCleanup(directory.cleanup)
+        self.server = make_server(("127.0.0.1", 0), Path(directory.name), True, "test-token", hosted=True)
+        self.base = f"http://127.0.0.1:{self.server.server_port}"
+        worker = threading.Thread(target=self.server.serve_forever)
+        worker.start()
+        self.addCleanup(worker.join)
+        self.addCleanup(self.server.server_close)
+        self.addCleanup(self.server.shutdown)
+
+    def request(self, path, payload=None, authorized=True):
+        headers = {"Content-Type": "application/json"}
+        if authorized:
+            headers["Authorization"] = "Basic " + base64.b64encode(b"operator:test-token").decode()
+        data = json.dumps(payload).encode() if payload is not None else None
+        with urlopen(Request(self.base + path, data, headers), timeout=5) as response:
+            return response.read()
+
+    def test_hosted_auth(self):
+        self.assertEqual(json.loads(self.request("/api/ready", authorized=False))["status"], "ready")
+        for path in ("/", "/api/telemetry"):
+            with self.subTest(path=path):
+                with self.assertRaises(HTTPError) as raised:
+                    self.request(path, authorized=False)
+                self.assertEqual(raised.exception.code, 401)
+                self.assertIn("Basic", raised.exception.headers["WWW-Authenticate"])
+        self.assertTrue(json.loads(self.request("/api/settings"))["hosted"])
+        self.assertEqual(json.loads(self.request("/api/evaluation"))["events"], 280)
 
 if __name__ == "__main__":
     unittest.main()

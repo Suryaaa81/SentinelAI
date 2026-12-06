@@ -1,4 +1,5 @@
 """Same-origin HTTP API for local single-operator development."""
+import base64
 import hmac
 import json
 import logging
@@ -17,12 +18,14 @@ from .repository import diff, recent
 from .verification import docker_ready
 
 WEB = Path(__file__).parents[1] / "frontend"
+BENCHMARK = WEB.parent / "evaluation" / "benchmark.json"
 ASSETS = {"/": ("index.html", "text/html"), "/app.js": ("app.js", "text/javascript"),
           "/style.css": ("style.css", "text/css")}
 
 
-def make_server(address, data, demo, token):
+def make_server(address, data, demo, token, *, hosted=False):
     engine = Engine(data)
+    basic_header = b"Basic " + base64.b64encode(b"operator:" + token.encode())
 
     class Handler(BaseHTTPRequestHandler):
         def log_message(self, fmt, *args):
@@ -35,6 +38,8 @@ def make_server(address, data, demo, token):
             self.send_header("Content-Type", kind + "; charset=utf-8")
             self.send_header("Content-Length", str(len(body)))
             self.send_header("Cache-Control", "no-store")
+            if status == 401 and hosted:
+                self.send_header("WWW-Authenticate", 'Basic realm="SentinelAI", charset="UTF-8"')
             self.send_header("X-Content-Type-Options", "nosniff")
             self.send_header("Content-Security-Policy",
                              "default-src 'self'; frame-ancestors 'none'; base-uri 'none'")
@@ -91,11 +96,13 @@ def make_server(address, data, demo, token):
             if path == "/api/evaluation":
                 report = data / "evaluation.json"
                 if not report.is_file():
-                    return None
+                    if not hosted or not BENCHMARK.is_file():
+                        return None
+                    report = BENCHMARK
                 return {key: value for key, value in json.loads(report.read_text(encoding="utf-8")).items()
                         if not key.startswith("raw_")}
             if path == "/api/settings":
-                return {"demo_enabled": demo, "storage": "SQLite", "investigation": ("Evidence rules with optional Ollama reranking"
+                return {"demo_enabled": demo, "hosted": hosted, "storage": "SQLite", "investigation": ("Evidence rules with optional Ollama reranking"
                                           if engine.ollama_model else "Evidence rules"),
                         "scenario_ids": list(SCENARIOS) if demo else [],
                         "isolated_execution": "Available" if docker_ready() else "Unavailable"}
@@ -147,6 +154,13 @@ def make_server(address, data, demo, token):
             self.connection.settimeout(10)
             try:
                 url = urlsplit(self.path)
+                provided = self.headers.get("Authorization", "").encode()
+                hosted_auth = hosted and hmac.compare_digest(provided, basic_header)
+                if hosted and not hosted_auth and (self.command != "GET" or url.path not in {"/api/health", "/api/ready"}):
+                    if self.command == "POST":
+                        self.body()
+                    self.respond(401, {"error": "Operator sign-in required"})
+                    return
                 if self.command == "GET":
                     if url.path in ASSETS:
                         filename, kind = ASSETS[url.path]
@@ -155,8 +169,7 @@ def make_server(address, data, demo, token):
                     payload = self.get(url.path, parse_qs(url.query, max_num_fields=25))
                 else:
                     payload = self.body()
-                    provided = self.headers.get("Authorization", "").encode()
-                    if not hmac.compare_digest(provided, b"Bearer " + token.encode()):
+                    if not hosted_auth and not hmac.compare_digest(provided, b"Bearer " + token.encode()):
                         self.respond(401, {"error": "Operator token required"})
                         return
                     payload = self.post(url.path, payload)
@@ -182,12 +195,15 @@ def make_server(address, data, demo, token):
 def run(options):
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s")
     token = os.getenv("SENTINEL_TOKEN")
+    hosted = os.getenv("SENTINEL_HOSTED") == "1"
+    if hosted and (not token or len(token) < 24):
+        raise SystemExit("Hosted mode requires SENTINEL_TOKEN with at least 24 characters")
     if not token:
         if options.host != "127.0.0.1":
             raise SystemExit("Set SENTINEL_TOKEN before binding outside loopback")
         token = secrets.token_urlsafe(24)
         print(f"Local operator token: {token}", flush=True)
-    with make_server((options.host, options.port), options.data, options.demo, token) as server:
+    with make_server((options.host, options.port), options.data, options.demo, token, hosted=hosted) as server:
         print(f"SentinelAI at http://{options.host}:{server.server_port}", flush=True)
         try:
             server.serve_forever()

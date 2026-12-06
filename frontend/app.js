@@ -5,6 +5,7 @@ const titles = { overview: "Overview", services: "Services", incidents: "Inciden
   anomalies: "Anomaly detection", evaluation: "Evaluation lab", simulation: "Simulation lab",
   settings: "Settings", incident: "Incident details" };
 let operatorToken = "";
+let hosted = false;
 let renderVersion = 0;
 
 function node(tag, value, parent) {
@@ -45,9 +46,9 @@ function table(root, columns, rows, empty = "No records yet.") {
   }
 }
 async function api(path, payload) {
-  if (payload !== undefined && !operatorToken) throw new Error("Enter the operator token in Settings first.");
+  if (payload !== undefined && !operatorToken && !hosted) throw new Error("Enter the operator token in Settings first.");
   const response = await fetch("/api/" + path, payload === undefined ? {} : {
-    method: "POST", headers: { "Content-Type": "application/json", Authorization: "Bearer " + operatorToken },
+    method: "POST", headers: { "Content-Type": "application/json", ...(hosted ? {} : { Authorization: "Bearer " + operatorToken }) },
     body: JSON.stringify(payload)
   });
   const data = await response.json();
@@ -270,6 +271,12 @@ async function simulation(root) {
 }
 async function settings(root) {
   const data = await api("settings");
+  if (!data.hosted) showOperatorSettings(root);
+  table(section(root, "Runtime"), ["Setting", "Value"], [
+    ["Storage", data.storage], ["Investigation", data.investigation], ["Demo mode", data.demo_enabled ? "Enabled" : "Disabled"],
+    ["Isolated patch execution", data.isolated_execution]]);
+}
+function showOperatorSettings(root) {
   const panel = section(root, "Operator access");
   node("p", "Use the token printed at startup or supplied in SENTINEL_TOKEN. It is kept in memory for this tab.", panel);
   const form = node("form", undefined, panel);
@@ -285,9 +292,7 @@ async function settings(root) {
     input.value = "";
     notice.textContent = "Operator token saved for this tab.";
   });
-  table(section(root, "Runtime"), ["Setting", "Value"], [
-    ["Storage", data.storage], ["Investigation", data.investigation], ["Demo mode", data.demo_enabled ? "Enabled" : "Disabled"],
-    ["Isolated patch execution", data.isolated_execution]]);
+
 }
 const pages = { overview, services, incidents, incident, anomalies, evaluation, simulation, settings };
 async function render(clearNotice = true) {
@@ -306,6 +311,7 @@ async function render(clearNotice = true) {
   loading.setAttribute("role", "status");
   main.replaceChildren(loading);
   try {
+    hosted = (await api("settings")).hosted;
     await pages[name](view, id);
   } catch (error) {
     node("p", error.message, view).className = "error";

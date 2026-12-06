@@ -1,0 +1,11 @@
+services:
+  - type: web
+    name: sentinelai
+    runtime: docker
+    plan: free
+    healthCheckPath: /api/ready
+    envVars:
+      - key: SENTINEL_HOSTED
+        value: "1"
+      - key: SENTINEL_TOKEN
+        generateValue: true

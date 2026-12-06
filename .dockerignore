@@ -4,3 +4,5 @@
 !frontend/
 !frontend/**
 **/__pycache__
+!evaluation/
+!evaluation/benchmark.json

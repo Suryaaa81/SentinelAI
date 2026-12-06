@@ -16,7 +16,7 @@ def main():
     parser.add_argument("--data", type=Path, default=Path(os.getenv("SENTINEL_DATA", "data")))
     commands = parser.add_subparsers(dest="command", required=True)
     serve = commands.add_parser("serve")
-    serve.add_argument("--port", type=int, default=8080)
+    serve.add_argument("--port", type=int, default=os.getenv("PORT", "8080"))
     serve.add_argument("--demo", action="store_true")
     serve.add_argument("--host", default="127.0.0.1", choices=("127.0.0.1", "0.0.0.0"))
     commands.add_parser("train")

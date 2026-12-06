@@ -2,6 +2,7 @@ FROM python:3.12-slim
 WORKDIR /app
 COPY sentinel ./sentinel
 COPY frontend ./frontend
+COPY evaluation/benchmark.json ./evaluation/benchmark.json
 RUN mkdir /data && chown 65532:65532 /data
 USER 65532:65532
 ENV SENTINEL_DATA=/data PYTHONUNBUFFERED=1
