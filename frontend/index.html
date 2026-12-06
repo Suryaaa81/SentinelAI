@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101721">
+<title>SentinelAI · Reliability console</title>
+<link rel="stylesheet" href="/style.css">
+<script src="/app.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to workspace</a>
+<aside>
+  <div class="brand"><span class="mark" aria-hidden="true">◈</span> SentinelAI</div>
+  <div class="workspace">RELIABILITY CONSOLE</div>
+  <nav aria-label="Workspace">
+    <a href="#overview">Overview</a><a href="#services">Services</a>
+    <a href="#incidents">Incidents</a><a href="#anomalies">Anomaly detection</a>
+    <a href="#evaluation">Evaluation lab</a><a href="#simulation">Simulation lab</a>
+    <a href="#settings">Settings</a>
+  </nav>
+  <div class="aside-foot">Local workspace</div>
+</aside>
+<div class="page">
+  <header><span id="breadcrumb">Workspace</span><button id="refresh" type="button">Refresh data</button></header>
+  <main id="main"><p role="status">Loading workspace…</p></main>
+  <div class="notice" id="notice" role="status" aria-live="polite"></div>
+</div>
+</body>
+</html>
