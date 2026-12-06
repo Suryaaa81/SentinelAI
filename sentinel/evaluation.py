@@ -51,5 +51,3 @@ def evaluate():
                           "service_only_top_1": statistics.mean(item["service_only_guess"] == item["fault"] for item in findings),
                           "median_search_ms": statistics.median(item["elapsed_ms"] for item in findings)},
             "raw_detection": cases, "raw_retrieval": findings}
-
-

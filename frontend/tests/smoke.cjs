@@ -42,6 +42,15 @@ async function smoke() {
     await page.getByRole("heading", { name: "Detection comparison" }).waitFor();
     assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
     await page.getByRole("link", { name: "Simulation lab" }).click();
+    await page.getByLabel("Scenario").selectOption("config");
+    await page.getByRole("button", { name: "Run simulation" }).click();
+    await page.getByText(/^20 events recorded/).waitFor();
+    await page.getByRole("link", { name: "Open incident history" }).click();
+    await page.getByLabel("Search incidents").fill("payment");
+    await page.getByRole("link", { name: /^#\d+$/ }).first().click();
+    await page.getByRole("heading", { name: "Fix validation" }).waitFor();
+    await page.getByText(/Restore the demo fixture/).waitFor();
+    await page.getByRole("link", { name: "Simulation lab" }).click();
     await page.getByRole("button", { name: "Reset demo telemetry" }).click();
     await page.getByText("Synthetic telemetry cleared.").waitFor();
     assert.deepEqual(errors, []);
@@ -51,4 +60,3 @@ async function smoke() {
   }
 }
 smoke().catch(error => { console.error(error); process.exitCode = 1; });
-

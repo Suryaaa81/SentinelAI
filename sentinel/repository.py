@@ -17,7 +17,7 @@ def git(*arguments):
         return ""
 
 
-def recent(service=None):
+def recent():
     if not (ROOT / ".git").exists():
         return []
     entries = git("log", "-12", "--format=%H%x09%aI%x09%s", "--", *TRACKED)
@@ -26,8 +26,6 @@ def recent(service=None):
         commit, date, title = entry.split("\t", 2)
         files = git("show", "--no-ext-diff", "--no-textconv", "--format=", "--name-only",
                     commit, "--", *TRACKED).splitlines()
-        if service is not None and not any(name.startswith("sentinel/") for name in files):
-            continue
         results.append({"commit": commit, "date": date, "title": title, "files": files})
     return results
 
@@ -40,4 +38,3 @@ def diff(commit):
     output = git("show", "--no-ext-diff", "--no-textconv", "--format=", "--unified=3",
                  commit, "--", *TRACKED)
     return {"commit": commit, "diff": output[:24000], "truncated": len(output) > 24000}
-

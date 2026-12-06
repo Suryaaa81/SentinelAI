@@ -1,5 +1,8 @@
 """Bounded synthetic fault signals and a simulated commerce workload."""
+import json
 import random
+
+from .verification import PROFILE, validate_profile
 
 SERVICES = {"catalog": [], "inventory": [], "payment": [],
             "orders": ["catalog", "inventory", "payment"]}
@@ -31,7 +34,14 @@ def batch(rng, scenario=None):
         message = "Synthetic request window completed"
         if scenario and SCENARIOS[scenario][0] == service:
             _, message, _, change = SCENARIOS[scenario]
+            if scenario == "config":
+                try:
+                    validate_profile(json.loads(PROFILE.read_text(encoding="utf-8-sig")))
+                except ValueError:
+                    pass
+                else:
+                    yield service, sample, "Payment profile is valid"
+                    continue
             for name, value in change.items():
                 sample[name] = round(value * rng.uniform(.9, 1), 4)
         yield service, sample, message
-

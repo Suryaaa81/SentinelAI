@@ -89,4 +89,3 @@ def save(path: Path, artifact):
     temporary = path.with_suffix(".tmp")
     temporary.write_text(json.dumps(artifact), encoding="utf-8")
     temporary.replace(path)
-

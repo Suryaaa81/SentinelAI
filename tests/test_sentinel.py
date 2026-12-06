@@ -1,4 +1,6 @@
 from pathlib import Path
+from unittest.mock import patch
+import io
 import json
 import random
 import tempfile
@@ -13,6 +15,8 @@ from sentinel.evaluation import evaluate
 from sentinel.model import load, predict, save, train
 from sentinel.playbooks import search
 from sentinel.server import make_server
+from sentinel.provider import rerank
+from sentinel.verification import validate_profile, verify
 
 
 class ModelTests(unittest.TestCase):
@@ -37,6 +41,17 @@ class ModelTests(unittest.TestCase):
         for metrics in report["detection"].values():
             self.assertEqual(sum(metrics["confusion"].values()), 280)
         self.assertGreater(report["retrieval"]["top_1"], report["retrieval"]["service_only_top_1"])
+
+    def test_provider_accepts_only_supplied_ids(self):
+        candidates = [{"id": item, "title": item, "text": item} for item in ("one", "two")]
+
+        def response(order):
+            payload = {"message": {"content": json.dumps({"order": order})}}
+            return lambda *args, **kwargs: io.BytesIO(json.dumps(payload).encode())
+
+        self.assertEqual(rerank("demo", "a log", candidates, response(["two", "one"])), candidates[::-1])
+        with self.assertRaises(ValueError):
+            rerank("demo", "a log", candidates, response(["two", "third"]))
 
     def test_retrieval_and_severity(self):
         self.assertEqual(search("Database connection pool saturated")[0]["id"], "db-pool")
@@ -66,6 +81,14 @@ class WorkflowTests(unittest.TestCase):
                 self.assertEqual(self.engine.reset_demo()["active"], 0)
         self.assertEqual(self.engine.overview()["events"], 0)
 
+    def test_new_evidence_refreshes_open_incident(self):
+        first = self.engine.ingest("inventory", {"latency_ms": 220}, "Unknown signal")
+        identifier = first["incident_id"]
+        self.assertEqual(self.engine.investigate(identifier)["findings"]["certainty"], "Inconclusive")
+        self.assertEqual(self.engine.simulate(2, "db-pool", seed=2)["incidents"], [identifier])
+        report = self.engine.get_incident(identifier)["findings"]
+        self.assertEqual(report["candidates"][0]["id"], "db-pool")
+
     def test_reopen_and_duplicate_protection(self):
         identifier = self.engine.simulate(1, "timeout", seed=2)["incidents"][0]
         self.assertEqual(self.engine.review(identifier, "resolve")["status"], "Resolved")
@@ -81,6 +104,22 @@ class WorkflowTests(unittest.TestCase):
         self.assertEqual(findings["certainty"], "Inconclusive")
         self.assertEqual(self.engine.reset_demo()["events"], 1)
         self.assertEqual(self.engine.telemetry(request=live["request_id"])[0]["source"], "live")
+
+    def test_patch_requires_approval_and_persists_failure(self):
+        result = self.engine.simulate(2, "config", seed=2)
+        identifier = result["incidents"][0]
+        proposed = self.engine.get_incident(identifier)["findings"]["patch"]
+        self.assertIn('+  "mode": "simulated"', proposed["diff"])
+        with patch("sentinel.engine.verify", return_value={"status": "Failed", "output": "check failed"}):
+            self.assertEqual(self.engine.validate_patch(identifier)["status"], "Failed")
+        incident = self.engine.get_incident(identifier)
+        self.assertEqual(incident["findings"]["patch"]["verification"]["status"], "Failed")
+        self.assertIn("Operator approved", incident["timeline"][-2]["event"])
+        with patch("sentinel.verification.docker_ready", return_value=False):
+            self.assertEqual(verify("{}")["status"], "Unavailable")
+        self.assertEqual(validate_profile({"mode": "simulated"})["mode"], "simulated")
+        with self.assertRaises(ValueError):
+            validate_profile({"mode": "invalid"})
 
     def test_validation_and_inventory(self):
         with self.assertRaises(ValueError):
@@ -121,7 +160,7 @@ class HttpTests(unittest.TestCase):
         self.assertIn(b"SentinelAI", self.request("/"))
         self.assertIn(b"async function render", self.request("/app.js"))
         self.assertEqual(json.loads(self.request("/api/ready"))["status"], "ready")
-        self.assertEqual(json.loads(self.request("/api/simulate", {"count": 5}))["incidents"], [])
+        self.assertEqual(json.loads(self.request("/api/simulate", {"count": 5, "seed": 1}))["incidents"], [])
         fault = json.loads(self.request("/api/simulate", {"count": 2, "scenario": "db-pool"}))
         route = f"/api/incidents/{fault['incidents'][0]}"
         incident = json.loads(self.request(route))
@@ -135,13 +174,14 @@ class HttpTests(unittest.TestCase):
             ("/api/simulate", {"scenario": []}, True, 400),
             ("/api/incidents/999", None, True, 404),
             ("/api/telemetry?limit=999", None, True, 400),
+            ("/api/incidents/1/validate-patch", {}, True, 400),
             ("/api/telemetry", {"service": "orders", "metrics": {"error_rate": 2}}, True, 400),
         ]:
-            with self.subTest(path=path), self.assertRaises(HTTPError) as raised:
-                self.request(path, body, authorized)
-            self.assertEqual(raised.exception.code, code)
+            with self.subTest(path=path, code=code):
+                with self.assertRaises(HTTPError) as raised:
+                    self.request(path, body, authorized)
+                self.assertEqual(raised.exception.code, code)
 
 
 if __name__ == "__main__":
     unittest.main()
-

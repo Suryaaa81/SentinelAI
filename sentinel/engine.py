@@ -1,5 +1,6 @@
 """Telemetry, incident lifecycle, and evidence-grounded investigation."""
 import json
+import os
 import random
 import time
 from uuid import uuid4
@@ -7,7 +8,9 @@ from uuid import uuid4
 from .demo import SCENARIOS, SERVICES, batch, normal
 from .model import FEATURES, load, predict, save, train
 from .playbooks import search
+from .provider import rerank
 from .store import Store, event, now, row
+from .verification import proposal, verify
 
 
 def severity(sample):
@@ -27,6 +30,7 @@ class Engine:
             rng = random.Random(101)
             save(self.model_path, train([normal(rng) for _ in range(512)]))
         self.model = load(self.model_path)
+        self.ollama_model = os.getenv("SENTINEL_OLLAMA_MODEL", "").strip()
 
     def ingest(self, service, sample, message, trace_id=None, source="demo"):
         if service not in SERVICES or source not in {"demo", "live"}:
@@ -49,10 +53,16 @@ class Engine:
             connection.execute("BEGIN IMMEDIATE")
             if scores["robust_flag"] or scores["forest_flag"]:
                 incident = connection.execute(
-                    "SELECT id FROM incidents WHERE service=? AND status <> 'Resolved'",
+                    "SELECT id,severity FROM incidents WHERE service=? AND status <> 'Resolved'",
                     (service,)).fetchone()
                 if incident:
                     incident_id = incident["id"]
+                    priorities = {"warning": 0, "high": 1, "critical": 2}
+                    latest_severity = severity(sample)
+                    if priorities[latest_severity] > priorities[incident["severity"]]:
+                        connection.execute("UPDATE incidents SET severity=? WHERE id=?",
+                                           (latest_severity, incident_id))
+                        event(connection, incident_id, f"Severity raised to {latest_severity}")
                 else:
                     incident_id = connection.execute(
                         "INSERT INTO incidents(service,severity,status,created) VALUES(?,?,?,?)",
@@ -81,8 +91,7 @@ class Engine:
                 if result["incident_id"]:
                     identifiers.add(result["incident_id"])
         for incident_id in sorted(identifiers):
-            if self.get_incident(incident_id)["status"] == "Detected":
-                self.investigate(incident_id)
+            self.investigate(incident_id, automatic=True)
         return {"windows": count, "events": count * len(SERVICES), "incidents": sorted(identifiers)}
 
     def list_incidents(self, status=None, service=None, offset=0, limit=100):
@@ -130,13 +139,15 @@ class Engine:
                 "SELECT created,event FROM timeline WHERE incident_id=? ORDER BY id", (identifier,))
             return {**row(record), "timeline": [dict(item) for item in audit]}
 
-    def investigate(self, identifier):
+    def investigate(self, identifier, *, automatic=False):
         with self.store.connect() as connection:
             connection.execute("BEGIN IMMEDIATE")
             record = connection.execute("SELECT * FROM incidents WHERE id=?", (identifier,)).fetchone()
             if not record:
                 raise LookupError("Incident not found")
-            if record["status"] in {"Resolved", "Investigating"}:
+            if automatic and record["status"] not in {"Detected", "Awaiting Review", "Failed"}:
+                return None
+            if record["status"] in {"Resolved", "Investigating", "Testing"}:
                 raise ValueError("Incident must be open and idle")
             connection.execute("UPDATE incidents SET status='Investigating' WHERE id=?", (identifier,))
             event(connection, identifier, "Investigation started")
@@ -161,7 +172,15 @@ class Engine:
             matches = search(latest["message"], 10)
             summary["candidates"] = [match for match in matches
                                       if match["service"] == record["service"] and match["score"] >= .32][:3]
+            if self.ollama_model and len(summary["candidates"]) > 1:
+                try:
+                    summary["candidates"] = rerank(self.ollama_model, latest["message"], summary["candidates"])
+                    summary["mode"] = "Evidence rules with Ollama reranking"
+                except (OSError, KeyError, TypeError, ValueError) as error:
+                    summary["limitations"].append(f"Ollama fallback used ({type(error).__name__}).")
             summary["certainty"] = "Evidence suggests a candidate" if summary["candidates"] else "Inconclusive"
+            if summary["candidates"] and summary["candidates"][0]["id"] == "config":
+                summary["patch"] = {key: value for key, value in proposal().items() if key != "profile"}
             summary["elapsed_ms"] = round((time.perf_counter() - started) * 1000, 3)
             status = "Awaiting Review"
         except Exception as error:
@@ -196,13 +215,36 @@ class Engine:
             event(connection, identifier, f"Operator set status to {status}")
         return self.get_incident(identifier)
 
+    def validate_patch(self, identifier):
+        with self.store.connect() as connection:
+            connection.execute("BEGIN IMMEDIATE")
+            record = connection.execute("SELECT * FROM incidents WHERE id=?", (identifier,)).fetchone()
+            if not record:
+                raise LookupError("Incident not found")
+            findings = row(record)["findings"] or {}
+            patch = findings.get("patch", {})
+            current = proposal()
+            if record["status"] != "Awaiting Review" or not patch.get("diff") or patch["diff"] != current["diff"]:
+                raise ValueError("The current incident has no matching patch to approve")
+            connection.execute("UPDATE incidents SET status='Testing' WHERE id=?", (identifier,))
+            event(connection, identifier, "Operator approved validation of the demo fixture patch")
+        result = verify(current["profile"])
+        findings["patch"]["verification"] = result
+        with self.store.connect() as connection:
+            connection.execute("UPDATE incidents SET status='Awaiting Review', findings=? WHERE id=?",
+                               (json.dumps(findings), identifier))
+            event(connection, identifier, "Patch verification " + result["status"].lower())
+        return result
+
     def reset_demo(self):
         with self.store.connect() as connection:
             connection.execute("BEGIN IMMEDIATE")
+            if connection.execute("SELECT 1 FROM incidents WHERE status='Investigating'").fetchone():
+                raise ValueError("Retry the reset after investigations finish")
             connection.execute("DELETE FROM telemetry WHERE source='demo'")
             # Preserve incidents and their audit trails. Close synthetic-only active records.
             records = connection.execute(
-                """SELECT id FROM incidents WHERE status NOT IN ('Resolved', 'Investigating')
+                """SELECT id FROM incidents WHERE status NOT IN ('Resolved', 'Investigating', 'Testing')
                    AND NOT EXISTS (SELECT 1 FROM telemetry WHERE telemetry.incident_id=incidents.id)""")
             for (identifier,) in records.fetchall():
                 connection.execute("UPDATE incidents SET status='Resolved' WHERE id=?", (identifier,))
@@ -226,4 +268,3 @@ class Engine:
         # Report the real database operation separately from synthetic model windows.
         return {"id": identifier, "sku": sku, "quantity": quantity,
                 "payment": "simulated", "duration_ms": elapsed}
-

@@ -1,0 +1,4557 @@
+{
+  "dataset": "Synthetic controlled scenarios",
+  "seed": 9201,
+  "windows": 70,
+  "events": 280,
+  "anomalous_events": 50,
+  "detection": {
+    "static": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "false_positive_rate": 0.0,
+      "confusion": {
+        "tp": 50,
+        "fp": 0,
+        "fn": 0,
+        "tn": 230
+      }
+    },
+    "robust": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "false_positive_rate": 0.0,
+      "confusion": {
+        "tp": 50,
+        "fp": 0,
+        "fn": 0,
+        "tn": 230
+      }
+    },
+    "forest": {
+      "precision": 0.8,
+      "recall": 0.08,
+      "f1": 0.14545454545454545,
+      "false_positive_rate": 0.004347826086956522,
+      "confusion": {
+        "tp": 4,
+        "fp": 1,
+        "fn": 46,
+        "tn": 229
+      }
+    }
+  },
+  "retrieval": {
+    "recall_at_5": 1.0,
+    "mrr": 1.0,
+    "top_1": 1,
+    "top_3": 1,
+    "service_only_top_1": 0.4,
+    "median_search_ms": 4.5963500006109825
+  },
+  "raw_detection": [
+    {
+      "number": 1,
+      "service": "catalog",
+      "fault": null,
+      "metrics": {
+        "latency_ms": 38.84814785719503,
+        "error_rate": 0.011225089165821359,
+        "cpu": 18.803705447704964,
+        "memory": 28.884569718500032,
+        "connections": 6
+      },
+      "forest": false,
+      "robust": false,
+      "static": false
+    },
+    {
+      "number": 2,
+      "service": "inventory",
+      "fault": null,
+      "metrics": {
+        "latency_ms": 20.85730352309697,
+        "error_rate": 0.003109321483471178,
+        "cpu": 12.013801097248278,
+        "memory": 30.287505801510036,
+        "connections": 2
+      },
+      "forest": false,
+      "robust": false,
+      "static": false
+    },
+    {
+      "number": 3,
+      "service": "payment",
+      "fault": null,
+      "metrics": {
+        "latency_ms": 35.07631589569665,
+        "error_rate": 0.002134361187229132,
+        "cpu": 18.832737650948566,
+        "memory": 33.378253816883856,
+        "connections": 4
+      },
+      "forest": false,
+      "robust": false,
+      "static": false
+    },
+    {
+      "number": 4,
+      "service": "orders",
+      "fault": null,
+      "metrics": {
+        "latency_ms": 22.854113748731287,
+        "error_rate": 0.011238622734772198,
+        "cpu": 27.90378916113154,
+        "memory": 29.190480409182463,
+        "connections": 5
+      },
+      "forest": false,
+      "robust": false,
+      "static": false
+    },
+    {
+      "number": 5,
+      "service": "catalog",
+      "fault": null,
+      "metrics": {
+        "latency_ms": 35.84521554313541,
+        "error_rate": 0.009094778468765947,
+        "cpu": 23.364324544822907,
+        "memory": 34.038617185636326,
+        "connections": 4
+      },
+      "forest": false,
+      "robust": false,
+      "static": false
+    },
+    {
+      "number": 6,
+      "service": "inventory",
+      "fault": null,
+      "metrics": {
+        "latency_ms": 41.68047184164046,
+        "error_rate": 0.006552787004978344,
+        "cpu": 13.246845022485356,
+        "memory": 35.26510956566492,
+        "connections": 2
+      },
+      "forest": false,
+      "robust": false,
+      "static": false
+    },
+    {
+      "number": 7,
+      "service": "payment",
+      "fault": null,
+      "metrics": {
+        "latency_ms": 40.42947483515363,
+        "error_rate": 0.013467251666684213,
+        "cpu": 11.082006212653246,
+        "memory": 33.24683967119682,
+        "connections": 6
+      },
+      "forest": false,
+      "robust": false,
+      "static": false
+    },
+    {
+      "number": 8,
+      "service": "orders",
+      "fault": null,
+      "metrics": {
+        "latency_ms": 22.844172477621346,
+        "error_rate": 0.014518519168360965,
+        "cpu": 25.429478176332577,
+        "memory": 30.578126772705676,
+        "connections": 5
+      },
+      "forest": false,
+      "robust": false,
+      "static": false
+    },
+    {
+      "number": 9,
+      "service": "catalog",
+      "fault": null,
+      "metrics": {
+        "latency_ms": 32.67173157521337,
+        "error_rate": 0.001675951721325512,
+        "cpu": 20.15967532925651,
+        "memory": 33.57775001628855,
+        "connections": 3
+      },
+      "forest": false,
+      "robust": false,
+      "static": false
+    },
+    {
+      "number": 10,
+      "service": "inventory",
+      "fault": null,
+      "metrics": {
+        "latency_ms": 25.836687545890683,
+        "error_rate": 0.0040104902398913735,
+        "cpu": 20.037366631995376,
+        "memory": 38.11971031405861,
+        "connections": 4
+      },
+      "forest": false,
+      "robust": false,
+      "static": false
+    },
+    {
+      "number": 11,
+      "service": "payment",
+      "fault": null,
+      "metrics": {
+        "latency_ms": 29.04095578180214,
+        "error_rate": 0.010742133513275449,
+        "cpu": 25.58905014978007,
+        "memory": 39.13644820889719,
+        "connections": 6
+      },
+      "forest": false,
+      "robust": false,
+      "static": false
+    },
+    {
+      "number": 12,
+      "service": "orders",
+      "fault": null,
+      "metrics": {
+        "latency_ms": 26.54692690827356,
+        "error_rate": 0.010171436711016963,
+        "cpu": 10.453827439048899,
+        "memory": 37.67651450773414,
+        "connections": 3
+      },
+      "forest": false,
+      "robust": false,
+      "static": false
+    },
+    {
+      "number": 13,
+      "service": "catalog",
+      "fault": null,
+      "metrics": {
+        "latency_ms": 22.889750935513796,
+        "error_rate": 0.0019400087227882728,
+        "cpu": 14.976779653510558,
+        "memory": 30.7674563779902,
+        "connections": 3
+      },
+      "forest": false,
+      "robust": false,
+      "static": false
+    },
+    {
+      "number": 14,
+      "service": "inventory",
+      "fault": null,
+      "metrics": {
+        "latency_ms": 27.208511514292603,
+        "error_rate": 0.012785173558214088,
+        "cpu": 14.348206120711167,
+        "memory": 39.38730075049621,
+        "connections": 5
+      },
+      "forest": false,
+      "robust": false,
+      "static": false
+    },
+    {
+      "number": 15,
+      "service": "payment",
+      "fault": null,
+      "metrics": {
+        "latency_ms": 38.50382497412687,
+        "error_rate": 0.00774082318162676,
+        "cpu": 22.297001786681918,
+        "memory": 29.47397720280939,
+        "connections": 6
+      },
+      "forest": false,
+      "robust": false,
+      "static": false
+    },
+    {
+      "number": 16,
+      "service": "orders",
+      "fault": null,
+      "metrics": {
+        "latency_ms": 31.728795364016825,
+        "error_rate": 0.008941525020834543,
+        "cpu": 11.72423312454467,
+        "memory": 30.046919001360212,
+        "connections": 4
+      },
+      "forest": false,
+      "robust": false,
+      "static": false
+    },
+    {
+      "number": 17,
+      "service": "catalog",
+      "fault": null,
+      "metrics": {
+        "latency_ms": 26.117052612813687,
+        "error_rate": 0.0011124331916221807,
+        "cpu": 20.163977386959417,
+        "memory": 31.850510106125913,
+        "connections": 6
+      },
+      "forest": false,
+      "robust": false,
+      "static": false
+    },
+    {
+      "number": 18,
+      "service": "inventory",
+      "fault": null,
+      "metrics": {
+        "latency_ms": 28.29197385274533,
+        "error_rate": 0.009889751249602124,
+        "cpu": 26.291575579293703,
+        "memory": 28.848852243668972,
+        "connections": 2
+      },
+      "forest": false,
+      "robust": false,
+      "static": false
+    },
+    {
+      "number": 19,
+      "service": "payment",
+      "fault": null,
+      "metrics": {
+        "latency_ms": 26.528598783052423,
+        "error_rate": 0.00902718617807835,
+        "cpu": 25.083978104733298,
+        "memory": 33.02457562043621,
+        "connections": 5
+      },
+      "forest": false,
+      "robust": false,
+      "static": false
+    },
+    {
+      "number": 20,
+      "service": "orders",
+      "fault": null,
+      "metrics": {
+        "latency_ms": 30.726844657499985,
+        "error_rate": 0.010883749441810397,
+        "cpu": 12.210202605029659,
+        "memory": 33.088019789744386,
+        "connections": 3
+      },
+      "forest": false,
+      "robust": false,
+      "static": false
+    },
+    {
+      "number": 21,
+      "service": "catalog",
+      "fault": null,
+      "metrics": {
+        "latency_ms": 36.8368101053002,
+        "error_rate": 0.009124575899240435,
+        "cpu": 27.878685474472807,
+        "memory": 35.34407327651087,
+        "connections": 4
+      },
+      "forest": false,
+      "robust": false,
+      "static": false
+    },
+    {
+      "number": 22,
+      "service": "inventory",
+      "fault": null,
+      "metrics": {
+        "latency_ms": 21.694718964657387,
+        "error_rate": 0.0009500040988300224,
+        "cpu": 26.300043513872158,
+        "memory": 36.888622446463295,
+        "connections": 5
+      },
+      "forest": false,
+      "robust": false,
+      "static": false
+    },
+    {
+      "number": 23,
+      "service": "payment",
+      "fault": null,
+      "metrics": {
+        "latency_ms": 29.265271446967965,
+        "error_rate": 0.007456071688707901,
+        "cpu": 22.31526364894033,
+        "memory": 34.321484745058314,
+        "connections": 2
+      },
+      "forest": false,
+      "robust": false,
+      "static": false
+    },
+    {
+      "number": 24,
+      "service": "orders",
+      "fault": null,
+      "metrics": {
+        "latency_ms": 44.36501249289358,
+        "error_rate": 0.0039353609898459,
+        "cpu": 27.908793793018926,
+        "memory": 39.919429272951746,
+        "connections": 4
+      },
+      "forest": true,
+      "robust": false,
+      "static": false
+    },
+    {
+      "number": 25,
+      "service": "catalog",
+      "fault": null,
+      "metrics": {
+        "latency_ms": 36.21940488985497,
+        "error_rate": 0.009165758201754247,
+        "cpu": 19.65238650555609,
+        "memory": 32.42301634285325,
+        "connections": 2
+      },
+      "forest": false,
+      "robust": false,
+      "static": false
+    },
+    {
+      "number": 26,
+      "service": "inventory",
+      "fault": null,
+      "metrics": {
+        "latency_ms": 21.23490306925806,
+        "error_rate": 0.010239142195896972,
+        "cpu": 24.434707735752653,
+        "memory": 34.40232070224596,
+        "connections": 5
+      },
+      "forest": false,
+      "robust": false,
+      "static": false
+    },
+    {
+      "number": 27,
+      "service": "payment",
+      "fault": null,
+      "metrics": {
+        "latency_ms": 33.60428168244157,
+        "error_rate": 0.006861421941476482,
+        "cpu": 23.39138423176545,
+        "memory": 33.84831961661226,
+        "connections": 4
+      },
+      "forest": false,
+      "robust": false,
+      "static": false
+    },
+    {
+      "number": 28,
+      "service": "orders",
+      "fault": null,
+      "metrics": {
+        "latency_ms": 43.13219991099287,
+        "error_rate": 0.00011799169596181657,
+        "cpu": 27.21402623561825,
+        "memory": 33.53744879296313,
+        "connections": 5
+      },
+      "forest": false,
+      "robust": false,
+      "static": false
+    },
+    {
+      "number": 29,
+      "service": "catalog",
+      "fault": null,
+      "metrics": {
+        "latency_ms": 41.338101181033835,
+        "error_rate": 0.005154199430160258,
+        "cpu": 16.144403698547052,
+        "memory": 37.025421837891045,
+        "connections": 2
+      },
+      "forest": false,
+      "robust": false,
+      "static": false
+    },
+    {
+      "number": 30,
+      "service": "inventory",
+      "fault": null,
+      "metrics": {
+        "latency_ms": 29.638423311070074,
+        "error_rate": 0.00665571418788482,
+        "cpu": 21.67751417425319,
+        "memory": 36.07798016909035,
+        "connections": 4
+      },
+      "forest": false,
+      "robust": false,
+      "static": false
+    },
+    {
+      "number": 31,
+      "service": "payment",
+      "fault": null,
+      "metrics": {
+        "latency_ms": 26.708505980386423,
+        "error_rate": 0.013794414124400965,
+        "cpu": 26.897070438735966,
+        "memory": 31.280670818971455,
+        "connections": 2
+      },
+      "forest": false,
+      "robust": false,
+      "static": false
+    },
+    {
+      "number": 32,
+      "service": "orders",
+      "fault": null,
+      "metrics": {
+        "latency_ms": 33.19116083582177,
+        "error_rate": 0.009014268088327556,
+        "cpu": 19.91364365766275,
+        "memory": 28.615234891073385,
+        "connections": 4
+      },
+      "forest": false,
+      "robust": false,
+      "static": false
+    },
+    {
+      "number": 33,
+      "service": "catalog",
+      "fault": null,
+      "metrics": {
+        "latency_ms": 24.231509562791018,
+        "error_rate": 0.002781371297321309,
+        "cpu": 22.713963519681855,
+        "memory": 36.90650526139688,
+        "connections": 4
+      },
+      "forest": false,
+      "robust": false,
+      "static": false
+    },
+    {
+      "number": 34,
+      "service": "inventory",
+      "fault": null,
+      "metrics": {
+        "latency_ms": 26.3168664439169,
+        "error_rate": 0.006857774917986095,
+        "cpu": 15.982001144441547,
+        "memory": 32.31348998075624,
+        "connections": 4
+      },
+      "forest": false,
+      "robust": false,
+      "static": false
+    },
+    {
+      "number": 35,
+      "service": "payment",
+      "fault": null,
+      "metrics": {
+        "latency_ms": 39.357980289596256,
+        "error_rate": 0.011475536073934327,
+        "cpu": 23.463167415164946,
+        "memory": 30.196965486590525,
+        "connections": 3
+      },
+      "forest": false,
+      "robust": false,
+      "static": false
+    },
+    {
+      "number": 36,
+      "service": "orders",
+      "fault": null,
+      "metrics": {
+        "latency_ms": 23.90972906296364,
+        "error_rate": 0.008430306402896789,
+        "cpu": 13.304390078069531,
+        "memory": 30.962487029462526,
+        "connections": 6
+      },
+      "forest": false,
+      "robust": false,
+      "static": false
+    },
+    {
+      "number": 37,
+      "service": "catalog",
+      "fault": null,
+      "metrics": {
+        "latency_ms": 29.08247334082942,
+        "error_rate": 0.0049009445578797085,
+        "cpu": 12.2807889137664,
+        "memory": 39.97134390386622,
+        "connections": 5
+      },
+      "forest": false,
+      "robust": false,
+      "static": false
+    },
+    {
+      "number": 38,
+      "service": "inventory",
+      "fault": null,
+      "metrics": {
+        "latency_ms": 23.446803849191877,
+        "error_rate": 0.014650469526713557,
+        "cpu": 22.102667687773526,
+        "memory": 38.724193237150885,
+        "connections": 6
+      },
+      "forest": false,
+      "robust": false,
+      "static": false
+    },
+    {
+      "number": 39,
+      "service": "payment",
+      "fault": null,
+      "metrics": {
+        "latency_ms": 28.73733085387571,
+        "error_rate": 0.014450620846019694,
+        "cpu": 11.30429607562008,
+        "memory": 35.11759115619056,
+        "connections": 3
+      },
+      "forest": false,
+      "robust": false,
+      "static": false
+    },
+    {
+      "number": 40,
+      "service": "orders",
+      "fault": null,
+      "metrics": {
+        "latency_ms": 44.98290234753833,
+        "error_rate": 0.007177803789541797,
+        "cpu": 17.270077014101343,
+        "memory": 38.00662743306758,
+        "connections": 4
+      },
+      "forest": false,
+      "robust": false,
+      "static": false
+    },
+    {
+      "number": 41,
+      "service": "catalog",
+      "fault": null,
+      "metrics": {
+        "latency_ms": 36.49944479709126,
+        "error_rate": 0.011696674451211817,
+        "cpu": 22.585500855327776,
+        "memory": 32.53599793657405,
+        "connections": 6
+      },
+      "forest": false,
+      "robust": false,
+      "static": false
+    },
+    {
+      "number": 42,
+      "service": "inventory",
+      "fault": null,
+      "metrics": {
+        "latency_ms": 36.151194970114915,
+        "error_rate": 0.008531062762931722,
+        "cpu": 16.040258979546927,
+        "memory": 31.813422012056904,
+        "connections": 3
+      },
+      "forest": false,
+      "robust": false,
+      "static": false
+    },
+    {
+      "number": 43,
+      "service": "payment",
+      "fault": null,
+      "metrics": {
+        "latency_ms": 41.24768569087195,
+        "error_rate": 0.01095526631178124,
+        "cpu": 22.064893791298005,
+        "memory": 36.755741788620426,
+        "connections": 3
+      },
+      "forest": false,
+      "robust": false,
+      "static": false
+    },
+    {
+      "number": 44,
+      "service": "orders",
+      "fault": null,
+      "metrics": {
+        "latency_ms": 28.649479560550454,
+        "error_rate": 0.011553198539135752,
+        "cpu": 17.26978852271138,
+        "memory": 32.899953148671585,
+        "connections": 4
+      },
+      "forest": false,
+      "robust": false,
+      "static": false
+    },
+    {
+      "number": 45,
+      "service": "catalog",
+      "fault": null,
+      "metrics": {
+        "latency_ms": 37.95790483128765,
+        "error_rate": 0.0051192329508794815,
+        "cpu": 27.512681255242505,
+        "memory": 33.16466603228737,
+        "connections": 6
+      },
+      "forest": false,
+      "robust": false,
+      "static": false
+    },
+    {
+      "number": 46,
+      "service": "inventory",
+      "fault": null,
+      "metrics": {
+        "latency_ms": 35.40453330063784,
+        "error_rate": 0.008044055235394048,
+        "cpu": 26.86050023581968,
+        "memory": 29.91018694014151,
+        "connections": 3
+      },
+      "forest": false,
+      "robust": false,
+      "static": false
+    },
+    {
+      "number": 47,
+      "service": "payment",
+      "fault": null,
+      "metrics": {
+        "latency_ms": 35.29591659579204,
+        "error_rate": 0.01047954694549385,
+        "cpu": 10.111194399579015,
+        "memory": 39.03619448211694,
+        "connections": 3
+      },
+      "forest": false,
+      "robust": false,
+      "static": false
+    },
+    {
+      "number": 48,
+      "service": "orders",
+      "fault": null,
+      "metrics": {
+        "latency_ms": 30.728134083365006,
+        "error_rate": 0.010818231416165936,
+        "cpu": 18.057514407189736,
+        "memory": 37.95311669852585,
+        "connections": 4
+      },
+      "forest": false,
+      "robust": false,
+      "static": false
+    },
+    {
+      "number": 49,
+      "service": "catalog",
+      "fault": null,
+      "metrics": {
+        "latency_ms": 27.358290490966695,
+        "error_rate": 0.013659890069202407,
+        "cpu": 13.08809968056779,
+        "memory": 39.0722291973653,
+        "connections": 3
+      },
+      "forest": false,
+      "robust": false,
+      "static": false
+    },
+    {
+      "number": 50,
+      "service": "inventory",
+      "fault": null,
+      "metrics": {
+        "latency_ms": 33.95074896649979,
+        "error_rate": 0.0006353464026038846,
+        "cpu": 24.142962988931323,
+        "memory": 31.627206088125927,
+        "connections": 6
+      },
+      "forest": false,
+      "robust": false,
+      "static": false
+    },
+    {
+      "number": 51,
+      "service": "payment",
+      "fault": null,
+      "metrics": {
+        "latency_ms": 41.95454017654704,
+        "error_rate": 0.013708063872214255,
+        "cpu": 26.491378225259435,
+        "memory": 32.51588957990951,
+        "connections": 4
+      },
+      "forest": false,
+      "robust": false,
+      "static": false
+    },
+    {
+      "number": 52,
+      "service": "orders",
+      "fault": null,
+      "metrics": {
+        "latency_ms": 20.799764153947542,
+        "error_rate": 0.010902497937669382,
+        "cpu": 11.92860951337922,
+        "memory": 30.07673628547067,
+        "connections": 5
+      },
+      "forest": false,
+      "robust": false,
+      "static": false
+    },
+    {
+      "number": 53,
+      "service": "catalog",
+      "fault": null,
+      "metrics": {
+        "latency_ms": 42.05919411741169,
+        "error_rate": 0.0014944880427122619,
+        "cpu": 21.885526812982082,
+        "memory": 34.03186131218002,
+        "connections": 3
+      },
+      "forest": false,
+      "robust": false,
+      "static": false
+    },
+    {
+      "number": 54,
+      "service": "inventory",
+      "fault": null,
+      "metrics": {
+        "latency_ms": 34.250992719592105,
+        "error_rate": 0.004031814046956545,
+        "cpu": 14.108355099399432,
+        "memory": 30.743745266600172,
+        "connections": 2
+      },
+      "forest": false,
+      "robust": false,
+      "static": false
+    },
+    {
+      "number": 55,
+      "service": "payment",
+      "fault": null,
+      "metrics": {
+        "latency_ms": 34.229478830314505,
+        "error_rate": 0.004194027411474078,
+        "cpu": 18.46317570974822,
+        "memory": 35.6138500599203,
+        "connections": 6
+      },
+      "forest": false,
+      "robust": false,
+      "static": false
+    },
+    {
+      "number": 56,
+      "service": "orders",
+      "fault": null,
+      "metrics": {
+        "latency_ms": 30.8362638937773,
+        "error_rate": 0.0026621555679395953,
+        "cpu": 19.676887835360592,
+        "memory": 35.12759466218617,
+        "connections": 3
+      },
+      "forest": false,
+      "robust": false,
+      "static": false
+    },
+    {
+      "number": 57,
+      "service": "catalog",
+      "fault": null,
+      "metrics": {
+        "latency_ms": 25.72980350802885,
+        "error_rate": 0.002722060951189051,
+        "cpu": 11.402864032365148,
+        "memory": 36.72917426347938,
+        "connections": 6
+      },
+      "forest": false,
+      "robust": false,
+      "static": false
+    },
+    {
+      "number": 58,
+      "service": "inventory",
+      "fault": null,
+      "metrics": {
+        "latency_ms": 30.70305810150938,
+        "error_rate": 0.010104338242836717,
+        "cpu": 24.80496029822367,
+        "memory": 31.002221179389807,
+        "connections": 2
+      },
+      "forest": false,
+      "robust": false,
+      "static": false
+    },
+    {
+      "number": 59,
+      "service": "payment",
+      "fault": null,
+      "metrics": {
+        "latency_ms": 38.32739392399024,
+        "error_rate": 0.0024932443271792285,
+        "cpu": 20.171523849965176,
+        "memory": 31.548985813653104,
+        "connections": 2
+      },
+      "forest": false,
+      "robust": false,
+      "static": false
+    },
+    {
+      "number": 60,
+      "service": "orders",
+      "fault": null,
+      "metrics": {
+        "latency_ms": 31.231820152881127,
+        "error_rate": 0.007984833914122105,
+        "cpu": 20.5401841230617,
+        "memory": 31.461778343105546,
+        "connections": 6
+      },
+      "forest": false,
+      "robust": false,
+      "static": false
+    },
+    {
+      "number": 61,
+      "service": "catalog",
+      "fault": null,
+      "metrics": {
+        "latency_ms": 36.57488446581481,
+        "error_rate": 0.013955867536958318,
+        "cpu": 14.955711551502826,
+        "memory": 34.924838881641655,
+        "connections": 3
+      },
+      "forest": false,
+      "robust": false,
+      "static": false
+    },
+    {
+      "number": 62,
+      "service": "inventory",
+      "fault": null,
+      "metrics": {
+        "latency_ms": 35.762854018944125,
+        "error_rate": 0.0016580997259012008,
+        "cpu": 20.194268911602148,
+        "memory": 29.621124817927384,
+        "connections": 2
+      },
+      "forest": false,
+      "robust": false,
+      "static": false
+    },
+    {
+      "number": 63,
+      "service": "payment",
+      "fault": null,
+      "metrics": {
+        "latency_ms": 21.138293902727487,
+        "error_rate": 0.004105516592466173,
+        "cpu": 23.990963411180957,
+        "memory": 28.558874495384252,
+        "connections": 4
+      },
+      "forest": false,
+      "robust": false,
+      "static": false
+    },
+    {
+      "number": 64,
+      "service": "orders",
+      "fault": null,
+      "metrics": {
+        "latency_ms": 38.60500251800585,
+        "error_rate": 0.010092939779483306,
+        "cpu": 24.693365894452835,
+        "memory": 28.869570360492265,
+        "connections": 6
+      },
+      "forest": false,
+      "robust": false,
+      "static": false
+    },
+    {
+      "number": 65,
+      "service": "catalog",
+      "fault": null,
+      "metrics": {
+        "latency_ms": 29.645675276477114,
+        "error_rate": 0.013569977684941023,
+        "cpu": 20.51177533055212,
+        "memory": 31.4505933363085,
+        "connections": 5
+      },
+      "forest": false,
+      "robust": false,
+      "static": false
+    },
+    {
+      "number": 66,
+      "service": "inventory",
+      "fault": null,
+      "metrics": {
+        "latency_ms": 35.31208515011965,
+        "error_rate": 0.008923250276722318,
+        "cpu": 22.32588883807251,
+        "memory": 34.29825543490828,
+        "connections": 5
+      },
+      "forest": false,
+      "robust": false,
+      "static": false
+    },
+    {
+      "number": 67,
+      "service": "payment",
+      "fault": null,
+      "metrics": {
+        "latency_ms": 40.11149476339442,
+        "error_rate": 0.014816051645263222,
+        "cpu": 15.325209689104062,
+        "memory": 32.200522957768754,
+        "connections": 3
+      },
+      "forest": false,
+      "robust": false,
+      "static": false
+    },
+    {
+      "number": 68,
+      "service": "orders",
+      "fault": null,
+      "metrics": {
+        "latency_ms": 38.244797638867915,
+        "error_rate": 0.010742473776555033,
+        "cpu": 27.11121792445957,
+        "memory": 35.43704370380091,
+        "connections": 4
+      },
+      "forest": false,
+      "robust": false,
+      "static": false
+    },
+    {
+      "number": 69,
+      "service": "catalog",
+      "fault": null,
+      "metrics": {
+        "latency_ms": 20.23693397639363,
+        "error_rate": 0.0005769214537642725,
+        "cpu": 25.720825497265245,
+        "memory": 29.707288748243013,
+        "connections": 5
+      },
+      "forest": false,
+      "robust": false,
+      "static": false
+    },
+    {
+      "number": 70,
+      "service": "inventory",
+      "fault": null,
+      "metrics": {
+        "latency_ms": 35.127896158319714,
+        "error_rate": 0.010205907351865513,
+        "cpu": 22.452534111339652,
+        "memory": 33.00967128273895,
+        "connections": 5
+      },
+      "forest": false,
+      "robust": false,
+      "static": false
+    },
+    {
+      "number": 71,
+      "service": "payment",
+      "fault": null,
+      "metrics": {
+        "latency_ms": 31.159160613550217,
+        "error_rate": 0.009754655133128499,
+        "cpu": 20.272536534615256,
+        "memory": 31.89455762972252,
+        "connections": 3
+      },
+      "forest": false,
+      "robust": false,
+      "static": false
+    },
+    {
+      "number": 72,
+      "service": "orders",
+      "fault": null,
+      "metrics": {
+        "latency_ms": 22.920089305781254,
+        "error_rate": 0.002461271385952729,
+        "cpu": 12.852232934601126,
+        "memory": 34.52295323401165,
+        "connections": 4
+      },
+      "forest": false,
+      "robust": false,
+      "static": false
+    },
+    {
+      "number": 73,
+      "service": "catalog",
+      "fault": null,
+      "metrics": {
+        "latency_ms": 26.340262684244962,
+        "error_rate": 0.013722302378776636,
+        "cpu": 27.537938365496277,
+        "memory": 37.38511720993698,
+        "connections": 3
+      },
+      "forest": false,
+      "robust": false,
+      "static": false
+    },
+    {
+      "number": 74,
+      "service": "inventory",
+      "fault": null,
+      "metrics": {
+        "latency_ms": 29.44563571988771,
+        "error_rate": 0.00853740358985405,
+        "cpu": 20.260446939428025,
+        "memory": 35.752014128573734,
+        "connections": 2
+      },
+      "forest": false,
+      "robust": false,
+      "static": false
+    },
+    {
+      "number": 75,
+      "service": "payment",
+      "fault": null,
+      "metrics": {
+        "latency_ms": 28.060553197538415,
+        "error_rate": 0.006497054762131217,
+        "cpu": 21.699554615652062,
+        "memory": 33.968761794864356,
+        "connections": 5
+      },
+      "forest": false,
+      "robust": false,
+      "static": false
+    },
+    {
+      "number": 76,
+      "service": "orders",
+      "fault": null,
+      "metrics": {
+        "latency_ms": 28.059803364900816,
+        "error_rate": 0.003345622912379332,
+        "cpu": 27.93247448655073,
+        "memory": 39.68335210678255,
+        "connections": 5
+      },
+      "forest": false,
+      "robust": false,
+      "static": false
+    },
+    {
+      "number": 77,
+      "service": "catalog",
+      "fault": null,
+      "metrics": {
+        "latency_ms": 43.35275348682981,
+        "error_rate": 0.012979831678024878,
+        "cpu": 19.900714263471937,
+        "memory": 35.91171994684783,
+        "connections": 5
+      },
+      "forest": false,
+      "robust": false,
+      "static": false
+    },
+    {
+      "number": 78,
+      "service": "inventory",
+      "fault": null,
+      "metrics": {
+        "latency_ms": 26.747443368842873,
+        "error_rate": 0.014709158012271446,
+        "cpu": 12.22826699942378,
+        "memory": 38.411578591276864,
+        "connections": 5
+      },
+      "forest": false,
+      "robust": false,
+      "static": false
+    },
+    {
+      "number": 79,
+      "service": "payment",
+      "fault": null,
+      "metrics": {
+        "latency_ms": 32.05831226671789,
+        "error_rate": 0.007007197412089593,
+        "cpu": 11.858495365989738,
+        "memory": 39.12075978817138,
+        "connections": 2
+      },
+      "forest": false,
+      "robust": false,
+      "static": false
+    },
+    {
+      "number": 80,
+      "service": "orders",
+      "fault": null,
+      "metrics": {
+        "latency_ms": 26.8668709912249,
+        "error_rate": 0.012147905954894237,
+        "cpu": 22.569969911055715,
+        "memory": 28.896975222039583,
+        "connections": 6
+      },
+      "forest": false,
+      "robust": false,
+      "static": false
+    },
+    {
+      "number": 81,
+      "service": "catalog",
+      "fault": null,
+      "metrics": {
+        "latency_ms": 33.707543826392936,
+        "error_rate": 0.0036032904538678533,
+        "cpu": 11.959363863948012,
+        "memory": 37.08359453321198,
+        "connections": 2
+      },
+      "forest": false,
+      "robust": false,
+      "static": false
+    },
+    {
+      "number": 82,
+      "service": "inventory",
+      "fault": "db-pool",
+      "metrics": {
+        "latency_ms": 235.7104,
+        "error_rate": 0.0008439390308492189,
+        "cpu": 25.45750200854623,
+        "memory": 39.30253227721494,
+        "connections": 45.5983
+      },
+      "forest": false,
+      "robust": true,
+      "static": true
+    },
+    {
+      "number": 83,
+      "service": "payment",
+      "fault": null,
+      "metrics": {
+        "latency_ms": 36.53813747540595,
+        "error_rate": 0.005531362026860009,
+        "cpu": 23.200520656219567,
+        "memory": 32.62266353212667,
+        "connections": 6
+      },
+      "forest": false,
+      "robust": false,
+      "static": false
+    },
+    {
+      "number": 84,
+      "service": "orders",
+      "fault": null,
+      "metrics": {
+        "latency_ms": 35.991176720327125,
+        "error_rate": 0.009952763982092617,
+        "cpu": 22.224945056619717,
+        "memory": 36.60393588386741,
+        "connections": 2
+      },
+      "forest": false,
+      "robust": false,
+      "static": false
+    },
+    {
+      "number": 85,
+      "service": "catalog",
+      "fault": "slow-query",
+      "metrics": {
+        "latency_ms": 297.2267,
+        "error_rate": 0.0031536905255358638,
+        "cpu": 19.46745574817055,
+        "memory": 33.13578554620479,
+        "connections": 4
+      },
+      "forest": false,
+      "robust": true,
+      "static": true
+    },
+    {
+      "number": 86,
+      "service": "inventory",
+      "fault": null,
+      "metrics": {
+        "latency_ms": 34.26076805830469,
+        "error_rate": 0.006781070723135515,
+        "cpu": 19.76060800844586,
+        "memory": 32.67038211315032,
+        "connections": 4
+      },
+      "forest": false,
+      "robust": false,
+      "static": false
+    },
+    {
+      "number": 87,
+      "service": "payment",
+      "fault": null,
+      "metrics": {
+        "latency_ms": 38.109039568348436,
+        "error_rate": 0.003495984542673211,
+        "cpu": 14.792947821594598,
+        "memory": 35.31359492720897,
+        "connections": 4
+      },
+      "forest": false,
+      "robust": false,
+      "static": false
+    },
+    {
+      "number": 88,
+      "service": "orders",
+      "fault": null,
+      "metrics": {
+        "latency_ms": 33.832672458089846,
+        "error_rate": 0.012248828320625165,
+        "cpu": 19.90387828421722,
+        "memory": 33.78473756289647,
+        "connections": 3
+      },
+      "forest": false,
+      "robust": false,
+      "static": false
+    },
+    {
+      "number": 89,
+      "service": "catalog",
+      "fault": null,
+      "metrics": {
+        "latency_ms": 42.44908569621006,
+        "error_rate": 0.004141302550221243,
+        "cpu": 23.577160983881292,
+        "memory": 28.37269215595368,
+        "connections": 2
+      },
+      "forest": false,
+      "robust": false,
+      "static": false
+    },
+    {
+      "number": 90,
+      "service": "inventory",
+      "fault": null,
+      "metrics": {
+        "latency_ms": 43.31467726131636,
+        "error_rate": 0.011637831908579692,
+        "cpu": 21.970670764289995,
+        "memory": 37.33259017254353,
+        "connections": 5
+      },
+      "forest": false,
+      "robust": false,
+      "static": false
+    },
+    {
+      "number": 91,
+      "service": "payment",
+      "fault": null,
+      "metrics": {
+        "latency_ms": 23.140984931804752,
+        "error_rate": 0.010772841838851068,
+        "cpu": 23.40355852650979,
+        "memory": 29.22197273999377,
+        "connections": 6
+      },
+      "forest": false,
+      "robust": false,
+      "static": false
+    },
+    {
+      "number": 92,
+      "service": "orders",
+      "fault": "timeout",
+      "metrics": {
+        "latency_ms": 568.7254,
+        "error_rate": 0.6977,
+        "cpu": 14.354034060360307,
+        "memory": 33.55423813498467,
+        "connections": 2
+      },
+      "forest": false,
+      "robust": true,
+      "static": true
+    },
+    {
+      "number": 93,
+      "service": "catalog",
+      "fault": null,
+      "metrics": {
+        "latency_ms": 25.928414269036434,
+        "error_rate": 0.004152817214077613,
+        "cpu": 13.000096758259247,
+        "memory": 28.237165102037654,
+        "connections": 3
+      },
+      "forest": false,
+      "robust": false,
+      "static": false
+    },
+    {
+      "number": 94,
+      "service": "inventory",
+      "fault": null,
+      "metrics": {
+        "latency_ms": 28.396353134428885,
+        "error_rate": 0.014708174718071917,
+        "cpu": 14.528915456225562,
+        "memory": 39.123079594774666,
+        "connections": 2
+      },
+      "forest": false,
+      "robust": false,
+      "static": false
+    },
+    {
+      "number": 95,
+      "service": "payment",
+      "fault": null,
+      "metrics": {
+        "latency_ms": 44.67088413053524,
+        "error_rate": 0.007584280938710388,
+        "cpu": 23.415587919025278,
+        "memory": 34.99394500274411,
+        "connections": 6
+      },
+      "forest": false,
+      "robust": false,
+      "static": false
+    },
+    {
+      "number": 96,
+      "service": "orders",
+      "fault": "cpu",
+      "metrics": {
+        "latency_ms": 197.6246,
+        "error_rate": 0.013824324375354087,
+        "cpu": 92.994,
+        "memory": 35.02451219508627,
+        "connections": 3
+      },
+      "forest": false,
+      "robust": true,
+      "static": true
+    },
+    {
+      "number": 97,
+      "service": "catalog",
+      "fault": "memory",
+      "metrics": {
+        "latency_ms": 206.0934,
+        "error_rate": 0.008868123943466878,
+        "cpu": 23.58636042093128,
+        "memory": 93.9556,
+        "connections": 6
+      },
+      "forest": false,
+      "robust": true,
+      "static": true
+    },
+    {
+      "number": 98,
+      "service": "inventory",
+      "fault": null,
+      "metrics": {
+        "latency_ms": 24.907090642686416,
+        "error_rate": 0.011110815162823081,
+        "cpu": 16.690424943657746,
+        "memory": 36.57600704596908,
+        "connections": 6
+      },
+      "forest": false,
+      "robust": false,
+      "static": false
+    },
+    {
+      "number": 99,
+      "service": "payment",
+      "fault": null,
+      "metrics": {
+        "latency_ms": 32.96097095460648,
+        "error_rate": 0.00801052179553736,
+        "cpu": 25.457069874685693,
+        "memory": 32.888130756198144,
+        "connections": 4
+      },
+      "forest": false,
+      "robust": false,
+      "static": false
+    },
+    {
+      "number": 100,
+      "service": "orders",
+      "fault": null,
+      "metrics": {
+        "latency_ms": 26.64336438955265,
+        "error_rate": 0.010854252542584498,
+        "cpu": 13.297806760833321,
+        "memory": 38.8538314174441,
+        "connections": 4
+      },
+      "forest": false,
+      "robust": false,
+      "static": false
+    },
+    {
+      "number": 101,
+      "service": "catalog",
+      "fault": null,
+      "metrics": {
+        "latency_ms": 42.37031275489319,
+        "error_rate": 0.0005026118169230037,
+        "cpu": 15.488761612355827,
+        "memory": 33.55311924883611,
+        "connections": 6
+      },
+      "forest": false,
+      "robust": false,
+      "static": false
+    },
+    {
+      "number": 102,
+      "service": "inventory",
+      "fault": null,
+      "metrics": {
+        "latency_ms": 28.50307142052104,
+        "error_rate": 0.005120846537902371,
+        "cpu": 24.171078396693762,
+        "memory": 34.24378076271911,
+        "connections": 3
+      },
+      "forest": false,
+      "robust": false,
+      "static": false
+    },
+    {
+      "number": 103,
+      "service": "payment",
+      "fault": "config",
+      "metrics": {
+        "latency_ms": 36.276813459270244,
+        "error_rate": 0.9235,
+        "cpu": 10.14869904924103,
+        "memory": 30.536742617458877,
+        "connections": 5
+      },
+      "forest": false,
+      "robust": true,
+      "static": true
+    },
+    {
+      "number": 104,
+      "service": "orders",
+      "fault": null,
+      "metrics": {
+        "latency_ms": 26.456688955499615,
+        "error_rate": 0.012132147867599412,
+        "cpu": 25.2296781339805,
+        "memory": 29.744164321110286,
+        "connections": 6
+      },
+      "forest": false,
+      "robust": false,
+      "static": false
+    },
+    {
+      "number": 105,
+      "service": "catalog",
+      "fault": null,
+      "metrics": {
+        "latency_ms": 24.969552931513554,
+        "error_rate": 0.0007636048587277616,
+        "cpu": 16.10564534834134,
+        "memory": 31.509770461716883,
+        "connections": 5
+      },
+      "forest": false,
+      "robust": false,
+      "static": false
+    },
+    {
+      "number": 106,
+      "service": "inventory",
+      "fault": null,
+      "metrics": {
+        "latency_ms": 20.04032401678188,
+        "error_rate": 0.012919061562720624,
+        "cpu": 13.172528707623652,
+        "memory": 29.2660010919575,
+        "connections": 4
+      },
+      "forest": false,
+      "robust": false,
+      "static": false
+    },
+    {
+      "number": 107,
+      "service": "payment",
+      "fault": "dependency",
+      "metrics": {
+        "latency_ms": 373.9446,
+        "error_rate": 0.8658,
+        "cpu": 24.502568212488676,
+        "memory": 31.183002945613698,
+        "connections": 3
+      },
+      "forest": false,
+      "robust": true,
+      "static": true
+    },
+    {
+      "number": 108,
+      "service": "orders",
+      "fault": null,
+      "metrics": {
+        "latency_ms": 32.382913507682716,
+        "error_rate": 0.006279396430567699,
+        "cpu": 13.12414047081623,
+        "memory": 39.80597477449665,
+        "connections": 4
+      },
+      "forest": false,
+      "robust": false,
+      "static": false
+    },
+    {
+      "number": 109,
+      "service": "catalog",
+      "fault": "http-errors",
+      "metrics": {
+        "latency_ms": 31.28378018721723,
+        "error_rate": 0.7283,
+        "cpu": 24.441700474764538,
+        "memory": 39.41196081617139,
+        "connections": 6
+      },
+      "forest": false,
+      "robust": true,
+      "static": true
+    },
+    {
+      "number": 110,
+      "service": "inventory",
+      "fault": null,
+      "metrics": {
+        "latency_ms": 29.031263275539178,
+        "error_rate": 0.013286461571437322,
+        "cpu": 10.332418930383778,
+        "memory": 35.805968900236415,
+        "connections": 6
+      },
+      "forest": false,
+      "robust": false,
+      "static": false
+    },
+    {
+      "number": 111,
+      "service": "payment",
+      "fault": null,
+      "metrics": {
+        "latency_ms": 27.156418997261813,
+        "error_rate": 0.012359923758006703,
+        "cpu": 27.571006412247133,
+        "memory": 35.6666641889125,
+        "connections": 3
+      },
+      "forest": false,
+      "robust": false,
+      "static": false
+    },
+    {
+      "number": 112,
+      "service": "orders",
+      "fault": null,
+      "metrics": {
+        "latency_ms": 29.26898873685038,
+        "error_rate": 0.0104215705049931,
+        "cpu": 27.429449130859645,
+        "memory": 36.50764262370625,
+        "connections": 2
+      },
+      "forest": false,
+      "robust": false,
+      "static": false
+    },
+    {
+      "number": 113,
+      "service": "catalog",
+      "fault": null,
+      "metrics": {
+        "latency_ms": 26.43932998026107,
+        "error_rate": 0.011387521976603561,
+        "cpu": 17.114938402346674,
+        "memory": 39.939967673084254,
+        "connections": 4
+      },
+      "forest": false,
+      "robust": false,
+      "static": false
+    },
+    {
+      "number": 114,
+      "service": "inventory",
+      "fault": null,
+      "metrics": {
+        "latency_ms": 44.20577362136049,
+        "error_rate": 0.010949136676296685,
+        "cpu": 15.765420592609779,
+        "memory": 29.812166117812193,
+        "connections": 5
+      },
+      "forest": false,
+      "robust": false,
+      "static": false
+    },
+    {
+      "number": 115,
+      "service": "payment",
+      "fault": null,
+      "metrics": {
+        "latency_ms": 22.32932123746801,
+        "error_rate": 0.006483426318686646,
+        "cpu": 11.859141833906309,
+        "memory": 33.64730917258965,
+        "connections": 6
+      },
+      "forest": false,
+      "robust": false,
+      "static": false
+    },
+    {
+      "number": 116,
+      "service": "orders",
+      "fault": "exception",
+      "metrics": {
+        "latency_ms": 23.232428825064915,
+        "error_rate": 0.8968,
+        "cpu": 18.40854675401637,
+        "memory": 30.9015628059471,
+        "connections": 2
+      },
+      "forest": false,
+      "robust": true,
+      "static": true
+    },
+    {
+      "number": 117,
+      "service": "catalog",
+      "fault": null,
+      "metrics": {
+        "latency_ms": 34.811768701311635,
+        "error_rate": 0.0006444644647674591,
+        "cpu": 22.037520491578487,
+        "memory": 39.0267171405878,
+        "connections": 6
+      },
+      "forest": false,
+      "robust": false,
+      "static": false
+    },
+    {
+      "number": 118,
+      "service": "inventory",
+      "fault": "latency",
+      "metrics": {
+        "latency_ms": 240.7839,
+        "error_rate": 0.0020957310971831122,
+        "cpu": 20.425851919225877,
+        "memory": 35.732185298892176,
+        "connections": 3
+      },
+      "forest": false,
+      "robust": true,
+      "static": true
+    },
+    {
+      "number": 119,
+      "service": "payment",
+      "fault": null,
+      "metrics": {
+        "latency_ms": 28.557960290342102,
+        "error_rate": 0.0013396082672080794,
+        "cpu": 20.11600482506519,
+        "memory": 35.309149418301985,
+        "connections": 5
+      },
+      "forest": false,
+      "robust": false,
+      "static": false
+    },
+    {
+      "number": 120,
+      "service": "orders",
+      "fault": null,
+      "metrics": {
+        "latency_ms": 28.72313885203966,
+        "error_rate": 0.0012504641203892263,
+        "cpu": 15.108643311592452,
+        "memory": 33.22129497593688,
+        "connections": 6
+      },
+      "forest": false,
+      "robust": false,
+      "static": false
+    },
+    {
+      "number": 121,
+      "service": "catalog",
+      "fault": null,
+      "metrics": {
+        "latency_ms": 30.38765588882075,
+        "error_rate": 0.0018909612415733334,
+        "cpu": 16.7674265075897,
+        "memory": 39.468011914656785,
+        "connections": 6
+      },
+      "forest": false,
+      "robust": false,
+      "static": false
+    },
+    {
+      "number": 122,
+      "service": "inventory",
+      "fault": "db-pool",
+      "metrics": {
+        "latency_ms": 242.199,
+        "error_rate": 0.0021654512620611316,
+        "cpu": 27.786617560727954,
+        "memory": 28.563432825275598,
+        "connections": 44.4579
+      },
+      "forest": true,
+      "robust": true,
+      "static": true
+    },
+    {
+      "number": 123,
+      "service": "payment",
+      "fault": null,
+      "metrics": {
+        "latency_ms": 25.462089142181718,
+        "error_rate": 0.013928209539738737,
+        "cpu": 15.005311584780692,
+        "memory": 33.535306296599266,
+        "connections": 6
+      },
+      "forest": false,
+      "robust": false,
+      "static": false
+    },
+    {
+      "number": 124,
+      "service": "orders",
+      "fault": null,
+      "metrics": {
+        "latency_ms": 40.704543725521724,
+        "error_rate": 0.00708586740983085,
+        "cpu": 19.310991674849944,
+        "memory": 38.29899793094127,
+        "connections": 6
+      },
+      "forest": false,
+      "robust": false,
+      "static": false
+    },
+    {
+      "number": 125,
+      "service": "catalog",
+      "fault": "slow-query",
+      "metrics": {
+        "latency_ms": 292.5425,
+        "error_rate": 0.010136204146876984,
+        "cpu": 26.373802021592304,
+        "memory": 39.47822571833547,
+        "connections": 3
+      },
+      "forest": false,
+      "robust": true,
+      "static": true
+    },
+    {
+      "number": 126,
+      "service": "inventory",
+      "fault": null,
+      "metrics": {
+        "latency_ms": 23.593225477790472,
+        "error_rate": 0.012716175727664253,
+        "cpu": 20.520264978003773,
+        "memory": 31.16055970544942,
+        "connections": 3
+      },
+      "forest": false,
+      "robust": false,
+      "static": false
+    },
+    {
+      "number": 127,
+      "service": "payment",
+      "fault": null,
+      "metrics": {
+        "latency_ms": 25.15470480533982,
+        "error_rate": 0.014112299248254506,
+        "cpu": 10.47290658536765,
+        "memory": 35.69915923909709,
+        "connections": 6
+      },
+      "forest": false,
+      "robust": false,
+      "static": false
+    },
+    {
+      "number": 128,
+      "service": "orders",
+      "fault": null,
+      "metrics": {
+        "latency_ms": 44.82907613239129,
+        "error_rate": 0.007360170329693355,
+        "cpu": 13.273914602213388,
+        "memory": 29.02266926928064,
+        "connections": 6
+      },
+      "forest": false,
+      "robust": false,
+      "static": false
+    },
+    {
+      "number": 129,
+      "service": "catalog",
+      "fault": null,
+      "metrics": {
+        "latency_ms": 40.24032906592257,
+        "error_rate": 0.0024866681830199248,
+        "cpu": 17.48630726367987,
+        "memory": 30.29212951376442,
+        "connections": 3
+      },
+      "forest": false,
+      "robust": false,
+      "static": false
+    },
+    {
+      "number": 130,
+      "service": "inventory",
+      "fault": null,
+      "metrics": {
+        "latency_ms": 30.34940497814474,
+        "error_rate": 0.011878773014719707,
+        "cpu": 23.519433447449018,
+        "memory": 28.074390377336535,
+        "connections": 5
+      },
+      "forest": false,
+      "robust": false,
+      "static": false
+    },
+    {
+      "number": 131,
+      "service": "payment",
+      "fault": null,
+      "metrics": {
+        "latency_ms": 28.187809817563036,
+        "error_rate": 0.004071426715662779,
+        "cpu": 16.373987477582226,
+        "memory": 31.490937021441358,
+        "connections": 2
+      },
+      "forest": false,
+      "robust": false,
+      "static": false
+    },
+    {
+      "number": 132,
+      "service": "orders",
+      "fault": "timeout",
+      "metrics": {
+        "latency_ms": 551.6129,
+        "error_rate": 0.6532,
+        "cpu": 15.133595715444699,
+        "memory": 37.52465812231314,
+        "connections": 4
+      },
+      "forest": false,
+      "robust": true,
+      "static": true
+    },
+    {
+      "number": 133,
+      "service": "catalog",
+      "fault": null,
+      "metrics": {
+        "latency_ms": 24.21762615032503,
+        "error_rate": 0.003199427458900367,
+        "cpu": 20.387362547726564,
+        "memory": 34.175169054161756,
+        "connections": 2
+      },
+      "forest": false,
+      "robust": false,
+      "static": false
+    },
+    {
+      "number": 134,
+      "service": "inventory",
+      "fault": null,
+      "metrics": {
+        "latency_ms": 24.812100806476202,
+        "error_rate": 0.010012478172940905,
+        "cpu": 10.935664045568664,
+        "memory": 38.37781701497121,
+        "connections": 5
+      },
+      "forest": false,
+      "robust": false,
+      "static": false
+    },
+    {
+      "number": 135,
+      "service": "payment",
+      "fault": null,
+      "metrics": {
+        "latency_ms": 33.58174380709759,
+        "error_rate": 0.014214896336588567,
+        "cpu": 10.708978420941259,
+        "memory": 33.347680135973455,
+        "connections": 4
+      },
+      "forest": false,
+      "robust": false,
+      "static": false
+    },
+    {
+      "number": 136,
+      "service": "orders",
+      "fault": "cpu",
+      "metrics": {
+        "latency_ms": 190.2835,
+        "error_rate": 0.0003179043236113915,
+        "cpu": 92.8007,
+        "memory": 37.417175864748934,
+        "connections": 5
+      },
+      "forest": true,
+      "robust": true,
+      "static": true
+    },
+    {
+      "number": 137,
+      "service": "catalog",
+      "fault": "memory",
+      "metrics": {
+        "latency_ms": 202.7872,
+        "error_rate": 0.0044637879935393926,
+        "cpu": 20.92736705976578,
+        "memory": 91.7399,
+        "connections": 4
+      },
+      "forest": false,
+      "robust": true,
+      "static": true
+    },
+    {
+      "number": 138,
+      "service": "inventory",
+      "fault": null,
+      "metrics": {
+        "latency_ms": 44.89327759159732,
+        "error_rate": 0.00881219378386392,
+        "cpu": 18.445424816781333,
+        "memory": 36.93666217184654,
+        "connections": 4
+      },
+      "forest": false,
+      "robust": false,
+      "static": false
+    },
+    {
+      "number": 139,
+      "service": "payment",
+      "fault": null,
+      "metrics": {
+        "latency_ms": 41.79243559190337,
+        "error_rate": 0.0027116482802764436,
+        "cpu": 10.886931986089127,
+        "memory": 39.02790218767004,
+        "connections": 4
+      },
+      "forest": false,
+      "robust": false,
+      "static": false
+    },
+    {
+      "number": 140,
+      "service": "orders",
+      "fault": null,
+      "metrics": {
+        "latency_ms": 39.675264285927376,
+        "error_rate": 0.01150518948757425,
+        "cpu": 24.30802204230485,
+        "memory": 36.18475388461492,
+        "connections": 5
+      },
+      "forest": false,
+      "robust": false,
+      "static": false
+    },
+    {
+      "number": 141,
+      "service": "catalog",
+      "fault": null,
+      "metrics": {
+        "latency_ms": 35.098690238344545,
+        "error_rate": 0.0073167692272937635,
+        "cpu": 20.412391254939514,
+        "memory": 36.67971298728192,
+        "connections": 6
+      },
+      "forest": false,
+      "robust": false,
+      "static": false
+    },
+    {
+      "number": 142,
+      "service": "inventory",
+      "fault": null,
+      "metrics": {
+        "latency_ms": 44.180693994671174,
+        "error_rate": 0.004758922471781079,
+        "cpu": 26.714000069747442,
+        "memory": 30.301347441164108,
+        "connections": 4
+      },
+      "forest": false,
+      "robust": false,
+      "static": false
+    },
+    {
+      "number": 143,
+      "service": "payment",
+      "fault": "config",
+      "metrics": {
+        "latency_ms": 20.9003291451126,
+        "error_rate": 0.9442,
+        "cpu": 17.180872304815665,
+        "memory": 36.717294378330344,
+        "connections": 5
+      },
+      "forest": false,
+      "robust": true,
+      "static": true
+    },
+    {
+      "number": 144,
+      "service": "orders",
+      "fault": null,
+      "metrics": {
+        "latency_ms": 42.05341910437178,
+        "error_rate": 0.00023294130802609502,
+        "cpu": 22.8203542588494,
+        "memory": 32.36532104588635,
+        "connections": 3
+      },
+      "forest": false,
+      "robust": false,
+      "static": false
+    },
+    {
+      "number": 145,
+      "service": "catalog",
+      "fault": null,
+      "metrics": {
+        "latency_ms": 41.46698770860101,
+        "error_rate": 0.013156006075625986,
+        "cpu": 18.578160099284773,
+        "memory": 36.9184938358124,
+        "connections": 3
+      },
+      "forest": false,
+      "robust": false,
+      "static": false
+    },
+    {
+      "number": 146,
+      "service": "inventory",
+      "fault": null,
+      "metrics": {
+        "latency_ms": 44.30530670201101,
+        "error_rate": 0.002813224246425342,
+        "cpu": 19.834974760000264,
+        "memory": 36.97596349989014,
+        "connections": 4
+      },
+      "forest": false,
+      "robust": false,
+      "static": false
+    },
+    {
+      "number": 147,
+      "service": "payment",
+      "fault": "dependency",
+      "metrics": {
+        "latency_ms": 379.9947,
+        "error_rate": 0.8232,
+        "cpu": 23.829871981333355,
+        "memory": 34.14738928203019,
+        "connections": 3
+      },
+      "forest": false,
+      "robust": true,
+      "static": true
+    },
+    {
+      "number": 148,
+      "service": "orders",
+      "fault": null,
+      "metrics": {
+        "latency_ms": 33.81537963737535,
+        "error_rate": 0.014077998954358299,
+        "cpu": 15.594721652229872,
+        "memory": 30.387792792049524,
+        "connections": 5
+      },
+      "forest": false,
+      "robust": false,
+      "static": false
+    },
+    {
+      "number": 149,
+      "service": "catalog",
+      "fault": "http-errors",
+      "metrics": {
+        "latency_ms": 26.399839747334493,
+        "error_rate": 0.782,
+        "cpu": 11.602615418558852,
+        "memory": 29.926191592881665,
+        "connections": 3
+      },
+      "forest": false,
+      "robust": true,
+      "static": true
+    },
+    {
+      "number": 150,
+      "service": "inventory",
+      "fault": null,
+      "metrics": {
+        "latency_ms": 42.965689208732705,
+        "error_rate": 0.009941362929607777,
+        "cpu": 22.98099675129977,
+        "memory": 38.52423050281064,
+        "connections": 5
+      },
+      "forest": false,
+      "robust": false,
+      "static": false
+    },
+    {
+      "number": 151,
+      "service": "payment",
+      "fault": null,
+      "metrics": {
+        "latency_ms": 34.200003855682816,
+        "error_rate": 0.010754376666878791,
+        "cpu": 11.224569688635786,
+        "memory": 38.28822727343635,
+        "connections": 2
+      },
+      "forest": false,
+      "robust": false,
+      "static": false
+    },
+    {
+      "number": 152,
+      "service": "orders",
+      "fault": null,
+      "metrics": {
+        "latency_ms": 32.66717640305956,
+        "error_rate": 0.013049893902846426,
+        "cpu": 12.407532649746345,
+        "memory": 37.372399426076186,
+        "connections": 5
+      },
+      "forest": false,
+      "robust": false,
+      "static": false
+    },
+    {
+      "number": 153,
+      "service": "catalog",
+      "fault": null,
+      "metrics": {
+        "latency_ms": 34.67976140131316,
+        "error_rate": 0.0007301959116942319,
+        "cpu": 19.855713484346147,
+        "memory": 39.574653512352306,
+        "connections": 5
+      },
+      "forest": false,
+      "robust": false,
+      "static": false
+    },
+    {
+      "number": 154,
+      "service": "inventory",
+      "fault": null,
+      "metrics": {
+        "latency_ms": 32.60663270049213,
+        "error_rate": 0.007863333520268922,
+        "cpu": 24.801014798298088,
+        "memory": 31.738944641886118,
+        "connections": 6
+      },
+      "forest": false,
+      "robust": false,
+      "static": false
+    },
+    {
+      "number": 155,
+      "service": "payment",
+      "fault": null,
+      "metrics": {
+        "latency_ms": 32.61955073584716,
+        "error_rate": 0.006580534017439685,
+        "cpu": 18.33063391004728,
+        "memory": 33.67665618614326,
+        "connections": 6
+      },
+      "forest": false,
+      "robust": false,
+      "static": false
+    },
+    {
+      "number": 156,
+      "service": "orders",
+      "fault": "exception",
+      "metrics": {
+        "latency_ms": 22.006566956982567,
+        "error_rate": 0.8497,
+        "cpu": 24.720422659507523,
+        "memory": 38.35489636934376,
+        "connections": 5
+      },
+      "forest": false,
+      "robust": true,
+      "static": true
+    },
+    {
+      "number": 157,
+      "service": "catalog",
+      "fault": null,
+      "metrics": {
+        "latency_ms": 33.475942489900234,
+        "error_rate": 0.006843915690843483,
+        "cpu": 22.650002843670833,
+        "memory": 28.77809690118261,
+        "connections": 2
+      },
+      "forest": false,
+      "robust": false,
+      "static": false
+    },
+    {
+      "number": 158,
+      "service": "inventory",
+      "fault": "latency",
+      "metrics": {
+        "latency_ms": 245.8653,
+        "error_rate": 0.0009818387839802627,
+        "cpu": 25.514885551881406,
+        "memory": 32.67384048745831,
+        "connections": 5
+      },
+      "forest": false,
+      "robust": true,
+      "static": true
+    },
+    {
+      "number": 159,
+      "service": "payment",
+      "fault": null,
+      "metrics": {
+        "latency_ms": 33.589444861060244,
+        "error_rate": 0.008587971098275743,
+        "cpu": 13.423429518834709,
+        "memory": 39.55143375603071,
+        "connections": 3
+      },
+      "forest": false,
+      "robust": false,
+      "static": false
+    },
+    {
+      "number": 160,
+      "service": "orders",
+      "fault": null,
+      "metrics": {
+        "latency_ms": 35.94814749241783,
+        "error_rate": 0.007092008285484754,
+        "cpu": 22.9515747257253,
+        "memory": 29.601680012032705,
+        "connections": 4
+      },
+      "forest": false,
+      "robust": false,
+      "static": false
+    },
+    {
+      "number": 161,
+      "service": "catalog",
+      "fault": null,
+      "metrics": {
+        "latency_ms": 24.21986998914583,
+        "error_rate": 0.014065972907303962,
+        "cpu": 25.150944961000587,
+        "memory": 33.95005387630903,
+        "connections": 4
+      },
+      "forest": false,
+      "robust": false,
+      "static": false
+    },
+    {
+      "number": 162,
+      "service": "inventory",
+      "fault": "db-pool",
+      "metrics": {
+        "latency_ms": 241.5863,
+        "error_rate": 0.009403392829680722,
+        "cpu": 20.062719541188827,
+        "memory": 29.605576121853396,
+        "connections": 45.8721
+      },
+      "forest": false,
+      "robust": true,
+      "static": true
+    },
+    {
+      "number": 163,
+      "service": "payment",
+      "fault": null,
+      "metrics": {
+        "latency_ms": 23.152093099593223,
+        "error_rate": 0.007584623115784226,
+        "cpu": 12.005784292683556,
+        "memory": 35.759002039733375,
+        "connections": 5
+      },
+      "forest": false,
+      "robust": false,
+      "static": false
+    },
+    {
+      "number": 164,
+      "service": "orders",
+      "fault": null,
+      "metrics": {
+        "latency_ms": 30.3585662794136,
+        "error_rate": 0.007608479567129751,
+        "cpu": 16.56886417435563,
+        "memory": 28.085688011801174,
+        "connections": 6
+      },
+      "forest": false,
+      "robust": false,
+      "static": false
+    },
+    {
+      "number": 165,
+      "service": "catalog",
+      "fault": "slow-query",
+      "metrics": {
+        "latency_ms": 295.9628,
+        "error_rate": 0.00036528715369142813,
+        "cpu": 24.92878424376985,
+        "memory": 33.284883289977714,
+        "connections": 5
+      },
+      "forest": false,
+      "robust": true,
+      "static": true
+    },
+    {
+      "number": 166,
+      "service": "inventory",
+      "fault": null,
+      "metrics": {
+        "latency_ms": 23.322320359148918,
+        "error_rate": 0.012975827795727448,
+        "cpu": 21.81591314199348,
+        "memory": 28.571567686346288,
+        "connections": 5
+      },
+      "forest": false,
+      "robust": false,
+      "static": false
+    },
+    {
+      "number": 167,
+      "service": "payment",
+      "fault": null,
+      "metrics": {
+        "latency_ms": 37.461731026075036,
+        "error_rate": 0.009847186605289403,
+        "cpu": 11.20042757247718,
+        "memory": 35.678520549517216,
+        "connections": 3
+      },
+      "forest": false,
+      "robust": false,
+      "static": false
+    },
+    {
+      "number": 168,
+      "service": "orders",
+      "fault": null,
+      "metrics": {
+        "latency_ms": 28.068221894402864,
+        "error_rate": 0.009094332730858886,
+        "cpu": 14.071701712121165,
+        "memory": 29.65946572327618,
+        "connections": 6
+      },
+      "forest": false,
+      "robust": false,
+      "static": false
+    },
+    {
+      "number": 169,
+      "service": "catalog",
+      "fault": null,
+      "metrics": {
+        "latency_ms": 21.63503356755456,
+        "error_rate": 0.01139606827141827,
+        "cpu": 25.34650721453774,
+        "memory": 34.230637314110155,
+        "connections": 5
+      },
+      "forest": false,
+      "robust": false,
+      "static": false
+    },
+    {
+      "number": 170,
+      "service": "inventory",
+      "fault": null,
+      "metrics": {
+        "latency_ms": 37.708250348695245,
+        "error_rate": 0.002496539004921291,
+        "cpu": 10.662388072860631,
+        "memory": 28.634179693642068,
+        "connections": 3
+      },
+      "forest": false,
+      "robust": false,
+      "static": false
+    },
+    {
+      "number": 171,
+      "service": "payment",
+      "fault": null,
+      "metrics": {
+        "latency_ms": 35.87184451251591,
+        "error_rate": 0.0011027391167002486,
+        "cpu": 15.28255849388543,
+        "memory": 33.645030054984574,
+        "connections": 6
+      },
+      "forest": false,
+      "robust": false,
+      "static": false
+    },
+    {
+      "number": 172,
+      "service": "orders",
+      "fault": "timeout",
+      "metrics": {
+        "latency_ms": 551.4314,
+        "error_rate": 0.6662,
+        "cpu": 12.143988016915355,
+        "memory": 39.14426938880816,
+        "connections": 4
+      },
+      "forest": false,
+      "robust": true,
+      "static": true
+    },
+    {
+      "number": 173,
+      "service": "catalog",
+      "fault": null,
+      "metrics": {
+        "latency_ms": 22.400479080473257,
+        "error_rate": 0.012801961341385093,
+        "cpu": 13.87877296114664,
+        "memory": 32.19969487786351,
+        "connections": 2
+      },
+      "forest": false,
+      "robust": false,
+      "static": false
+    },
+    {
+      "number": 174,
+      "service": "inventory",
+      "fault": null,
+      "metrics": {
+        "latency_ms": 35.249449820924404,
+        "error_rate": 0.008107848119871216,
+        "cpu": 26.292382903429225,
+        "memory": 39.57341488162567,
+        "connections": 4
+      },
+      "forest": false,
+      "robust": false,
+      "static": false
+    },
+    {
+      "number": 175,
+      "service": "payment",
+      "fault": null,
+      "metrics": {
+        "latency_ms": 32.8696783835753,
+        "error_rate": 0.01044254195854421,
+        "cpu": 26.8099161310726,
+        "memory": 36.76877386842837,
+        "connections": 4
+      },
+      "forest": false,
+      "robust": false,
+      "static": false
+    },
+    {
+      "number": 176,
+      "service": "orders",
+      "fault": "cpu",
+      "metrics": {
+        "latency_ms": 191.0229,
+        "error_rate": 0.00527895400064838,
+        "cpu": 95.4729,
+        "memory": 31.55833166805976,
+        "connections": 2
+      },
+      "forest": false,
+      "robust": true,
+      "static": true
+    },
+    {
+      "number": 177,
+      "service": "catalog",
+      "fault": "memory",
+      "metrics": {
+        "latency_ms": 200.2296,
+        "error_rate": 0.0034685971782013685,
+        "cpu": 20.679071684481567,
+        "memory": 95.5145,
+        "connections": 3
+      },
+      "forest": false,
+      "robust": true,
+      "static": true
+    },
+    {
+      "number": 178,
+      "service": "inventory",
+      "fault": null,
+      "metrics": {
+        "latency_ms": 42.20104700185566,
+        "error_rate": 0.008425407164014789,
+        "cpu": 15.803426738153178,
+        "memory": 34.81418543716643,
+        "connections": 2
+      },
+      "forest": false,
+      "robust": false,
+      "static": false
+    },
+    {
+      "number": 179,
+      "service": "payment",
+      "fault": null,
+      "metrics": {
+        "latency_ms": 28.516849864209767,
+        "error_rate": 0.006233169441998776,
+        "cpu": 25.94266295827389,
+        "memory": 28.841853214980475,
+        "connections": 2
+      },
+      "forest": false,
+      "robust": false,
+      "static": false
+    },
+    {
+      "number": 180,
+      "service": "orders",
+      "fault": null,
+      "metrics": {
+        "latency_ms": 26.396385881054023,
+        "error_rate": 0.002628204901382373,
+        "cpu": 12.263795305484187,
+        "memory": 33.603892076301875,
+        "connections": 4
+      },
+      "forest": false,
+      "robust": false,
+      "static": false
+    },
+    {
+      "number": 181,
+      "service": "catalog",
+      "fault": null,
+      "metrics": {
+        "latency_ms": 44.43727637428864,
+        "error_rate": 0.012908680107910537,
+        "cpu": 15.16760113556557,
+        "memory": 31.54166793904622,
+        "connections": 2
+      },
+      "forest": false,
+      "robust": false,
+      "static": false
+    },
+    {
+      "number": 182,
+      "service": "inventory",
+      "fault": null,
+      "metrics": {
+        "latency_ms": 23.777344195296468,
+        "error_rate": 0.0053434113213157,
+        "cpu": 12.219690746977028,
+        "memory": 28.303158812051816,
+        "connections": 5
+      },
+      "forest": false,
+      "robust": false,
+      "static": false
+    },
+    {
+      "number": 183,
+      "service": "payment",
+      "fault": "config",
+      "metrics": {
+        "latency_ms": 23.44514697980351,
+        "error_rate": 0.9013,
+        "cpu": 22.376798972494377,
+        "memory": 36.29287718476836,
+        "connections": 3
+      },
+      "forest": false,
+      "robust": true,
+      "static": true
+    },
+    {
+      "number": 184,
+      "service": "orders",
+      "fault": null,
+      "metrics": {
+        "latency_ms": 34.21101640076366,
+        "error_rate": 0.006855197988478168,
+        "cpu": 12.497270987478903,
+        "memory": 29.64415673996441,
+        "connections": 3
+      },
+      "forest": false,
+      "robust": false,
+      "static": false
+    },
+    {
+      "number": 185,
+      "service": "catalog",
+      "fault": null,
+      "metrics": {
+        "latency_ms": 34.24337897191164,
+        "error_rate": 0.00666682871686836,
+        "cpu": 19.910480545858743,
+        "memory": 39.99559037285316,
+        "connections": 5
+      },
+      "forest": false,
+      "robust": false,
+      "static": false
+    },
+    {
+      "number": 186,
+      "service": "inventory",
+      "fault": null,
+      "metrics": {
+        "latency_ms": 41.468560709814305,
+        "error_rate": 0.003960688833055675,
+        "cpu": 15.406381597247758,
+        "memory": 33.17249311619092,
+        "connections": 4
+      },
+      "forest": false,
+      "robust": false,
+      "static": false
+    },
+    {
+      "number": 187,
+      "service": "payment",
+      "fault": "dependency",
+      "metrics": {
+        "latency_ms": 394.4089,
+        "error_rate": 0.8297,
+        "cpu": 25.918411085791618,
+        "memory": 29.743038073801998,
+        "connections": 4
+      },
+      "forest": false,
+      "robust": true,
+      "static": true
+    },
+    {
+      "number": 188,
+      "service": "orders",
+      "fault": null,
+      "metrics": {
+        "latency_ms": 22.328065988039967,
+        "error_rate": 0.009883276864522332,
+        "cpu": 22.728504363628453,
+        "memory": 33.0608956407411,
+        "connections": 3
+      },
+      "forest": false,
+      "robust": false,
+      "static": false
+    },
+    {
+      "number": 189,
+      "service": "catalog",
+      "fault": "http-errors",
+      "metrics": {
+        "latency_ms": 44.76015667097788,
+        "error_rate": 0.7667,
+        "cpu": 18.10147841163394,
+        "memory": 33.55564954405573,
+        "connections": 3
+      },
+      "forest": false,
+      "robust": true,
+      "static": true
+    },
+    {
+      "number": 190,
+      "service": "inventory",
+      "fault": null,
+      "metrics": {
+        "latency_ms": 30.589564854643292,
+        "error_rate": 0.008852824663367129,
+        "cpu": 13.347774668815681,
+        "memory": 36.31049676679673,
+        "connections": 2
+      },
+      "forest": false,
+      "robust": false,
+      "static": false
+    },
+    {
+      "number": 191,
+      "service": "payment",
+      "fault": null,
+      "metrics": {
+        "latency_ms": 28.6231872804604,
+        "error_rate": 0.00873496128761486,
+        "cpu": 16.145254106284337,
+        "memory": 34.562784320684585,
+        "connections": 2
+      },
+      "forest": false,
+      "robust": false,
+      "static": false
+    },
+    {
+      "number": 192,
+      "service": "orders",
+      "fault": null,
+      "metrics": {
+        "latency_ms": 40.09523209955228,
+        "error_rate": 0.00802286665597601,
+        "cpu": 13.49521396706633,
+        "memory": 29.76657490538481,
+        "connections": 5
+      },
+      "forest": false,
+      "robust": false,
+      "static": false
+    },
+    {
+      "number": 193,
+      "service": "catalog",
+      "fault": null,
+      "metrics": {
+        "latency_ms": 39.00498285264537,
+        "error_rate": 0.013396453745967405,
+        "cpu": 23.813902003974636,
+        "memory": 29.347187154806218,
+        "connections": 5
+      },
+      "forest": false,
+      "robust": false,
+      "static": false
+    },
+    {
+      "number": 194,
+      "service": "inventory",
+      "fault": null,
+      "metrics": {
+        "latency_ms": 26.465179946129467,
+        "error_rate": 0.00787587228260248,
+        "cpu": 19.187126983172796,
+        "memory": 37.82513648883504,
+        "connections": 6
+      },
+      "forest": false,
+      "robust": false,
+      "static": false
+    },
+    {
+      "number": 195,
+      "service": "payment",
+      "fault": null,
+      "metrics": {
+        "latency_ms": 35.76513890786349,
+        "error_rate": 0.013613489539880149,
+        "cpu": 25.961950029198476,
+        "memory": 33.5600244859122,
+        "connections": 4
+      },
+      "forest": false,
+      "robust": false,
+      "static": false
+    },
+    {
+      "number": 196,
+      "service": "orders",
+      "fault": "exception",
+      "metrics": {
+        "latency_ms": 24.739543192358514,
+        "error_rate": 0.8667,
+        "cpu": 19.889492659662913,
+        "memory": 28.107062545586547,
+        "connections": 2
+      },
+      "forest": false,
+      "robust": true,
+      "static": true
+    },
+    {
+      "number": 197,
+      "service": "catalog",
+      "fault": null,
+      "metrics": {
+        "latency_ms": 44.4405112216879,
+        "error_rate": 0.005370688645266586,
+        "cpu": 14.087119198718922,
+        "memory": 28.082857098387624,
+        "connections": 3
+      },
+      "forest": false,
+      "robust": false,
+      "static": false
+    },
+    {
+      "number": 198,
+      "service": "inventory",
+      "fault": "latency",
+      "metrics": {
+        "latency_ms": 239.9298,
+        "error_rate": 0.0005239479120751023,
+        "cpu": 27.23005671911522,
+        "memory": 35.38140980745269,
+        "connections": 5
+      },
+      "forest": false,
+      "robust": true,
+      "static": true
+    },
+    {
+      "number": 199,
+      "service": "payment",
+      "fault": null,
+      "metrics": {
+        "latency_ms": 25.224403366653792,
+        "error_rate": 0.011929221325861106,
+        "cpu": 19.14623567252876,
+        "memory": 38.153702102805994,
+        "connections": 2
+      },
+      "forest": false,
+      "robust": false,
+      "static": false
+    },
+    {
+      "number": 200,
+      "service": "orders",
+      "fault": null,
+      "metrics": {
+        "latency_ms": 40.575591334713046,
+        "error_rate": 0.014365482236330095,
+        "cpu": 24.051216813607233,
+        "memory": 39.743534181547304,
+        "connections": 6
+      },
+      "forest": false,
+      "robust": false,
+      "static": false
+    },
+    {
+      "number": 201,
+      "service": "catalog",
+      "fault": null,
+      "metrics": {
+        "latency_ms": 37.64306687079865,
+        "error_rate": 0.0015662523016409602,
+        "cpu": 24.643889215676985,
+        "memory": 31.228716915321343,
+        "connections": 2
+      },
+      "forest": false,
+      "robust": false,
+      "static": false
+    },
+    {
+      "number": 202,
+      "service": "inventory",
+      "fault": "db-pool",
+      "metrics": {
+        "latency_ms": 229.2876,
+        "error_rate": 0.003439937774131476,
+        "cpu": 25.436419284732985,
+        "memory": 39.894050463881364,
+        "connections": 45.125
+      },
+      "forest": false,
+      "robust": true,
+      "static": true
+    },
+    {
+      "number": 203,
+      "service": "payment",
+      "fault": null,
+      "metrics": {
+        "latency_ms": 27.86777065646566,
+        "error_rate": 0.008250557049839123,
+        "cpu": 25.03246013270061,
+        "memory": 34.65028933403857,
+        "connections": 6
+      },
+      "forest": false,
+      "robust": false,
+      "static": false
+    },
+    {
+      "number": 204,
+      "service": "orders",
+      "fault": null,
+      "metrics": {
+        "latency_ms": 21.729994121500546,
+        "error_rate": 0.002977357389917279,
+        "cpu": 18.88765576288899,
+        "memory": 32.14487595836306,
+        "connections": 3
+      },
+      "forest": false,
+      "robust": false,
+      "static": false
+    },
+    {
+      "number": 205,
+      "service": "catalog",
+      "fault": "slow-query",
+      "metrics": {
+        "latency_ms": 282.6934,
+        "error_rate": 0.006577358005267949,
+        "cpu": 22.668405881938412,
+        "memory": 29.05454810478323,
+        "connections": 4
+      },
+      "forest": false,
+      "robust": true,
+      "static": true
+    },
+    {
+      "number": 206,
+      "service": "inventory",
+      "fault": null,
+      "metrics": {
+        "latency_ms": 25.057802742760785,
+        "error_rate": 0.0008934520882458025,
+        "cpu": 10.214312191627826,
+        "memory": 34.654171542954884,
+        "connections": 5
+      },
+      "forest": false,
+      "robust": false,
+      "static": false
+    },
+    {
+      "number": 207,
+      "service": "payment",
+      "fault": null,
+      "metrics": {
+        "latency_ms": 33.32752992920281,
+        "error_rate": 0.007823365984811124,
+        "cpu": 19.682046984067906,
+        "memory": 38.59956654971836,
+        "connections": 2
+      },
+      "forest": false,
+      "robust": false,
+      "static": false
+    },
+    {
+      "number": 208,
+      "service": "orders",
+      "fault": null,
+      "metrics": {
+        "latency_ms": 36.662409293207276,
+        "error_rate": 1.648893030647802e-05,
+        "cpu": 15.418830631223415,
+        "memory": 34.12494735430651,
+        "connections": 5
+      },
+      "forest": false,
+      "robust": false,
+      "static": false
+    },
+    {
+      "number": 209,
+      "service": "catalog",
+      "fault": null,
+      "metrics": {
+        "latency_ms": 40.75993772831012,
+        "error_rate": 0.0007893222060466332,
+        "cpu": 20.740567642317885,
+        "memory": 32.705287193132946,
+        "connections": 6
+      },
+      "forest": false,
+      "robust": false,
+      "static": false
+    },
+    {
+      "number": 210,
+      "service": "inventory",
+      "fault": null,
+      "metrics": {
+        "latency_ms": 31.099024281818377,
+        "error_rate": 0.009655806373292837,
+        "cpu": 20.53345477853002,
+        "memory": 35.9522824193826,
+        "connections": 5
+      },
+      "forest": false,
+      "robust": false,
+      "static": false
+    },
+    {
+      "number": 211,
+      "service": "payment",
+      "fault": null,
+      "metrics": {
+        "latency_ms": 22.95102452709819,
+        "error_rate": 0.011479808698560842,
+        "cpu": 10.255538286780983,
+        "memory": 30.752230143085253,
+        "connections": 6
+      },
+      "forest": false,
+      "robust": false,
+      "static": false
+    },
+    {
+      "number": 212,
+      "service": "orders",
+      "fault": "timeout",
+      "metrics": {
+        "latency_ms": 555.1517,
+        "error_rate": 0.6713,
+        "cpu": 10.305634787700843,
+        "memory": 38.6965398724209,
+        "connections": 2
+      },
+      "forest": true,
+      "robust": true,
+      "static": true
+    },
+    {
+      "number": 213,
+      "service": "catalog",
+      "fault": null,
+      "metrics": {
+        "latency_ms": 43.351416547737,
+        "error_rate": 0.00041647691221687874,
+        "cpu": 18.616323700966888,
+        "memory": 33.56362534818558,
+        "connections": 5
+      },
+      "forest": false,
+      "robust": false,
+      "static": false
+    },
+    {
+      "number": 214,
+      "service": "inventory",
+      "fault": null,
+      "metrics": {
+        "latency_ms": 37.618671440911875,
+        "error_rate": 0.011226982129663055,
+        "cpu": 14.309945265961757,
+        "memory": 36.72365752499955,
+        "connections": 5
+      },
+      "forest": false,
+      "robust": false,
+      "static": false
+    },
+    {
+      "number": 215,
+      "service": "payment",
+      "fault": null,
+      "metrics": {
+        "latency_ms": 39.05510257247762,
+        "error_rate": 0.008224487241246617,
+        "cpu": 16.298548661226892,
+        "memory": 31.195351639515096,
+        "connections": 2
+      },
+      "forest": false,
+      "robust": false,
+      "static": false
+    },
+    {
+      "number": 216,
+      "service": "orders",
+      "fault": "cpu",
+      "metrics": {
+        "latency_ms": 181.4067,
+        "error_rate": 0.00244750584086532,
+        "cpu": 89.6158,
+        "memory": 32.88041940665163,
+        "connections": 5
+      },
+      "forest": false,
+      "robust": true,
+      "static": true
+    },
+    {
+      "number": 217,
+      "service": "catalog",
+      "fault": "memory",
+      "metrics": {
+        "latency_ms": 193.5642,
+        "error_rate": 0.011800433027737728,
+        "cpu": 15.24496310256033,
+        "memory": 87.796,
+        "connections": 6
+      },
+      "forest": false,
+      "robust": true,
+      "static": true
+    },
+    {
+      "number": 218,
+      "service": "inventory",
+      "fault": null,
+      "metrics": {
+        "latency_ms": 39.45728807651078,
+        "error_rate": 0.002329206082321493,
+        "cpu": 12.78231047775282,
+        "memory": 30.668255067337917,
+        "connections": 3
+      },
+      "forest": false,
+      "robust": false,
+      "static": false
+    },
+    {
+      "number": 219,
+      "service": "payment",
+      "fault": null,
+      "metrics": {
+        "latency_ms": 36.30665720819451,
+        "error_rate": 0.00019467436806435922,
+        "cpu": 18.852759964716924,
+        "memory": 36.27885922240466,
+        "connections": 6
+      },
+      "forest": false,
+      "robust": false,
+      "static": false
+    },
+    {
+      "number": 220,
+      "service": "orders",
+      "fault": null,
+      "metrics": {
+        "latency_ms": 22.763183089695048,
+        "error_rate": 0.003860192649107872,
+        "cpu": 15.48386898270999,
+        "memory": 28.800077812990427,
+        "connections": 3
+      },
+      "forest": false,
+      "robust": false,
+      "static": false
+    },
+    {
+      "number": 221,
+      "service": "catalog",
+      "fault": null,
+      "metrics": {
+        "latency_ms": 39.155857155930526,
+        "error_rate": 0.006779516161091801,
+        "cpu": 14.433346980770256,
+        "memory": 34.31243825202995,
+        "connections": 2
+      },
+      "forest": false,
+      "robust": false,
+      "static": false
+    },
+    {
+      "number": 222,
+      "service": "inventory",
+      "fault": null,
+      "metrics": {
+        "latency_ms": 21.937039164459065,
+        "error_rate": 0.0009308656954253341,
+        "cpu": 25.203129155821276,
+        "memory": 39.79096937421358,
+        "connections": 4
+      },
+      "forest": false,
+      "robust": false,
+      "static": false
+    },
+    {
+      "number": 223,
+      "service": "payment",
+      "fault": "config",
+      "metrics": {
+        "latency_ms": 21.583935015545237,
+        "error_rate": 0.9715,
+        "cpu": 11.794516784525825,
+        "memory": 29.427893819152487,
+        "connections": 5
+      },
+      "forest": false,
+      "robust": true,
+      "static": true
+    },
+    {
+      "number": 224,
+      "service": "orders",
+      "fault": null,
+      "metrics": {
+        "latency_ms": 41.50462848181419,
+        "error_rate": 0.014352713883957566,
+        "cpu": 17.628617149915698,
+        "memory": 30.2126431263079,
+        "connections": 5
+      },
+      "forest": false,
+      "robust": false,
+      "static": false
+    },
+    {
+      "number": 225,
+      "service": "catalog",
+      "fault": null,
+      "metrics": {
+        "latency_ms": 43.045828848677225,
+        "error_rate": 0.0036451404307438783,
+        "cpu": 22.473822844556967,
+        "memory": 39.23737277790656,
+        "connections": 4
+      },
+      "forest": false,
+      "robust": false,
+      "static": false
+    },
+    {
+      "number": 226,
+      "service": "inventory",
+      "fault": null,
+      "metrics": {
+        "latency_ms": 23.618529535909765,
+        "error_rate": 0.006239136953675459,
+        "cpu": 11.739741222578298,
+        "memory": 35.34172715695488,
+        "connections": 3
+      },
+      "forest": false,
+      "robust": false,
+      "static": false
+    },
+    {
+      "number": 227,
+      "service": "payment",
+      "fault": "dependency",
+      "metrics": {
+        "latency_ms": 373.1632,
+        "error_rate": 0.8629,
+        "cpu": 21.321048569785845,
+        "memory": 37.65892445480894,
+        "connections": 3
+      },
+      "forest": false,
+      "robust": true,
+      "static": true
+    },
+    {
+      "number": 228,
+      "service": "orders",
+      "fault": null,
+      "metrics": {
+        "latency_ms": 26.138258418722884,
+        "error_rate": 0.008938408427508152,
+        "cpu": 13.68389572095684,
+        "memory": 32.23462975023119,
+        "connections": 4
+      },
+      "forest": false,
+      "robust": false,
+      "static": false
+    },
+    {
+      "number": 229,
+      "service": "catalog",
+      "fault": "http-errors",
+      "metrics": {
+        "latency_ms": 40.08202802957878,
+        "error_rate": 0.7435,
+        "cpu": 22.6890395893708,
+        "memory": 34.47400619404304,
+        "connections": 5
+      },
+      "forest": false,
+      "robust": true,
+      "static": true
+    },
+    {
+      "number": 230,
+      "service": "inventory",
+      "fault": null,
+      "metrics": {
+        "latency_ms": 42.215970192270305,
+        "error_rate": 0.01280059250417317,
+        "cpu": 13.130330472664706,
+        "memory": 32.022805003424935,
+        "connections": 2
+      },
+      "forest": false,
+      "robust": false,
+      "static": false
+    },
+    {
+      "number": 231,
+      "service": "payment",
+      "fault": null,
+      "metrics": {
+        "latency_ms": 26.11005908683481,
+        "error_rate": 0.01300099195079811,
+        "cpu": 23.335004134325853,
+        "memory": 33.212006909760895,
+        "connections": 2
+      },
+      "forest": false,
+      "robust": false,
+      "static": false
+    },
+    {
+      "number": 232,
+      "service": "orders",
+      "fault": null,
+      "metrics": {
+        "latency_ms": 44.69875835583522,
+        "error_rate": 0.010169044143734261,
+        "cpu": 21.6414696294578,
+        "memory": 38.60714995369058,
+        "connections": 5
+      },
+      "forest": false,
+      "robust": false,
+      "static": false
+    },
+    {
+      "number": 233,
+      "service": "catalog",
+      "fault": null,
+      "metrics": {
+        "latency_ms": 26.53494602688211,
+        "error_rate": 0.0074094364752738985,
+        "cpu": 22.644169368553875,
+        "memory": 32.802357141479526,
+        "connections": 5
+      },
+      "forest": false,
+      "robust": false,
+      "static": false
+    },
+    {
+      "number": 234,
+      "service": "inventory",
+      "fault": null,
+      "metrics": {
+        "latency_ms": 29.20600684998842,
+        "error_rate": 0.013467605698167255,
+        "cpu": 27.53271240160505,
+        "memory": 29.190042560226026,
+        "connections": 3
+      },
+      "forest": false,
+      "robust": false,
+      "static": false
+    },
+    {
+      "number": 235,
+      "service": "payment",
+      "fault": null,
+      "metrics": {
+        "latency_ms": 24.59466373404704,
+        "error_rate": 0.008445521210737005,
+        "cpu": 21.97992387685182,
+        "memory": 34.72167191475395,
+        "connections": 2
+      },
+      "forest": false,
+      "robust": false,
+      "static": false
+    },
+    {
+      "number": 236,
+      "service": "orders",
+      "fault": "exception",
+      "metrics": {
+        "latency_ms": 41.439768905730105,
+        "error_rate": 0.8907,
+        "cpu": 10.462674710859106,
+        "memory": 29.554914323936213,
+        "connections": 4
+      },
+      "forest": false,
+      "robust": true,
+      "static": true
+    },
+    {
+      "number": 237,
+      "service": "catalog",
+      "fault": null,
+      "metrics": {
+        "latency_ms": 38.39387104128922,
+        "error_rate": 0.010682046591723077,
+        "cpu": 24.09731072057454,
+        "memory": 33.88286957491437,
+        "connections": 4
+      },
+      "forest": false,
+      "robust": false,
+      "static": false
+    },
+    {
+      "number": 238,
+      "service": "inventory",
+      "fault": "latency",
+      "metrics": {
+        "latency_ms": 240.2416,
+        "error_rate": 0.014782941483663768,
+        "cpu": 20.900629794115492,
+        "memory": 39.957173546166125,
+        "connections": 4
+      },
+      "forest": true,
+      "robust": true,
+      "static": true
+    },
+    {
+      "number": 239,
+      "service": "payment",
+      "fault": null,
+      "metrics": {
+        "latency_ms": 31.637306164115458,
+        "error_rate": 0.004556442349937456,
+        "cpu": 12.227660921124464,
+        "memory": 28.284963727968783,
+        "connections": 4
+      },
+      "forest": false,
+      "robust": false,
+      "static": false
+    },
+    {
+      "number": 240,
+      "service": "orders",
+      "fault": null,
+      "metrics": {
+        "latency_ms": 42.92323743003253,
+        "error_rate": 0.01259849209464647,
+        "cpu": 27.548456275626297,
+        "memory": 36.59746435543409,
+        "connections": 5
+      },
+      "forest": false,
+      "robust": false,
+      "static": false
+    },
+    {
+      "number": 241,
+      "service": "catalog",
+      "fault": null,
+      "metrics": {
+        "latency_ms": 25.829153717304862,
+        "error_rate": 0.005963076602079685,
+        "cpu": 17.100336332586963,
+        "memory": 28.4039900879483,
+        "connections": 4
+      },
+      "forest": false,
+      "robust": false,
+      "static": false
+    },
+    {
+      "number": 242,
+      "service": "inventory",
+      "fault": "db-pool",
+      "metrics": {
+        "latency_ms": 244.708,
+        "error_rate": 0.0004870008421638133,
+        "cpu": 13.229566979436408,
+        "memory": 38.92454940657683,
+        "connections": 47.487
+      },
+      "forest": false,
+      "robust": true,
+      "static": true
+    },
+    {
+      "number": 243,
+      "service": "payment",
+      "fault": null,
+      "metrics": {
+        "latency_ms": 24.398070902583868,
+        "error_rate": 0.010977076192209485,
+        "cpu": 20.390736133029286,
+        "memory": 30.68708221195667,
+        "connections": 2
+      },
+      "forest": false,
+      "robust": false,
+      "static": false
+    },
+    {
+      "number": 244,
+      "service": "orders",
+      "fault": null,
+      "metrics": {
+        "latency_ms": 25.722738037183387,
+        "error_rate": 0.011183577364618396,
+        "cpu": 14.743129403639216,
+        "memory": 28.031066894215435,
+        "connections": 3
+      },
+      "forest": false,
+      "robust": false,
+      "static": false
+    },
+    {
+      "number": 245,
+      "service": "catalog",
+      "fault": "slow-query",
+      "metrics": {
+        "latency_ms": 291.8036,
+        "error_rate": 0.008585259436603201,
+        "cpu": 20.22594329156521,
+        "memory": 37.54173352113608,
+        "connections": 2
+      },
+      "forest": false,
+      "robust": true,
+      "static": true
+    },
+    {
+      "number": 246,
+      "service": "inventory",
+      "fault": null,
+      "metrics": {
+        "latency_ms": 38.38213949071227,
+        "error_rate": 0.002935995093608811,
+        "cpu": 10.979844545637562,
+        "memory": 32.11037130156526,
+        "connections": 5
+      },
+      "forest": false,
+      "robust": false,
+      "static": false
+    },
+    {
+      "number": 247,
+      "service": "payment",
+      "fault": null,
+      "metrics": {
+        "latency_ms": 27.705575941433818,
+        "error_rate": 0.00820193911797488,
+        "cpu": 24.19541512079424,
+        "memory": 35.55756423141137,
+        "connections": 6
+      },
+      "forest": false,
+      "robust": false,
+      "static": false
+    },
+    {
+      "number": 248,
+      "service": "orders",
+      "fault": null,
+      "metrics": {
+        "latency_ms": 28.57122453207716,
+        "error_rate": 0.006674877046825098,
+        "cpu": 21.97333087382148,
+        "memory": 36.780633012671004,
+        "connections": 5
+      },
+      "forest": false,
+      "robust": false,
+      "static": false
+    },
+    {
+      "number": 249,
+      "service": "catalog",
+      "fault": null,
+      "metrics": {
+        "latency_ms": 43.9207523944191,
+        "error_rate": 0.002930875189371118,
+        "cpu": 26.771488370134996,
+        "memory": 31.90426940257411,
+        "connections": 3
+      },
+      "forest": false,
+      "robust": false,
+      "static": false
+    },
+    {
+      "number": 250,
+      "service": "inventory",
+      "fault": null,
+      "metrics": {
+        "latency_ms": 37.674528798271595,
+        "error_rate": 0.0019949002243186864,
+        "cpu": 23.333129369331832,
+        "memory": 34.11520422768792,
+        "connections": 5
+      },
+      "forest": false,
+      "robust": false,
+      "static": false
+    },
+    {
+      "number": 251,
+      "service": "payment",
+      "fault": null,
+      "metrics": {
+        "latency_ms": 28.001164600879132,
+        "error_rate": 0.014348670688443279,
+        "cpu": 15.306166887004235,
+        "memory": 32.590921568018715,
+        "connections": 5
+      },
+      "forest": false,
+      "robust": false,
+      "static": false
+    },
+    {
+      "number": 252,
+      "service": "orders",
+      "fault": "timeout",
+      "metrics": {
+        "latency_ms": 552.7649,
+        "error_rate": 0.6776,
+        "cpu": 18.906580772375307,
+        "memory": 30.464139292898977,
+        "connections": 3
+      },
+      "forest": false,
+      "robust": true,
+      "static": true
+    },
+    {
+      "number": 253,
+      "service": "catalog",
+      "fault": null,
+      "metrics": {
+        "latency_ms": 22.060978871436255,
+        "error_rate": 0.008320509971958032,
+        "cpu": 22.20161285132385,
+        "memory": 34.745776576835574,
+        "connections": 5
+      },
+      "forest": false,
+      "robust": false,
+      "static": false
+    },
+    {
+      "number": 254,
+      "service": "inventory",
+      "fault": null,
+      "metrics": {
+        "latency_ms": 37.21702342241223,
+        "error_rate": 0.004117382590372451,
+        "cpu": 11.413275961413069,
+        "memory": 28.292483729361358,
+        "connections": 2
+      },
+      "forest": false,
+      "robust": false,
+      "static": false
+    },
+    {
+      "number": 255,
+      "service": "payment",
+      "fault": null,
+      "metrics": {
+        "latency_ms": 40.55949519249468,
+        "error_rate": 0.012626183212343368,
+        "cpu": 11.943672009325306,
+        "memory": 38.274947010121224,
+        "connections": 5
+      },
+      "forest": false,
+      "robust": false,
+      "static": false
+    },
+    {
+      "number": 256,
+      "service": "orders",
+      "fault": "cpu",
+      "metrics": {
+        "latency_ms": 185.524,
+        "error_rate": 0.01141375398255576,
+        "cpu": 93.1407,
+        "memory": 37.78356597713697,
+        "connections": 5
+      },
+      "forest": false,
+      "robust": true,
+      "static": true
+    },
+    {
+      "number": 257,
+      "service": "catalog",
+      "fault": "memory",
+      "metrics": {
+        "latency_ms": 192.7995,
+        "error_rate": 0.011384675736693774,
+        "cpu": 23.18814108371558,
+        "memory": 92.7446,
+        "connections": 4
+      },
+      "forest": false,
+      "robust": true,
+      "static": true
+    },
+    {
+      "number": 258,
+      "service": "inventory",
+      "fault": null,
+      "metrics": {
+        "latency_ms": 22.120878495530647,
+        "error_rate": 0.0015420557134104651,
+        "cpu": 20.275459751654367,
+        "memory": 36.25339220272965,
+        "connections": 2
+      },
+      "forest": false,
+      "robust": false,
+      "static": false
+    },
+    {
+      "number": 259,
+      "service": "payment",
+      "fault": null,
+      "metrics": {
+        "latency_ms": 30.4838046910781,
+        "error_rate": 0.004446094902767175,
+        "cpu": 16.770457334894267,
+        "memory": 28.302919266099828,
+        "connections": 2
+      },
+      "forest": false,
+      "robust": false,
+      "static": false
+    },
+    {
+      "number": 260,
+      "service": "orders",
+      "fault": null,
+      "metrics": {
+        "latency_ms": 20.05960082408092,
+        "error_rate": 0.004457447599860493,
+        "cpu": 22.304059358154735,
+        "memory": 32.53257207787722,
+        "connections": 2
+      },
+      "forest": false,
+      "robust": false,
+      "static": false
+    },
+    {
+      "number": 261,
+      "service": "catalog",
+      "fault": null,
+      "metrics": {
+        "latency_ms": 30.233046455780716,
+        "error_rate": 0.00803138207219295,
+        "cpu": 26.034994120753645,
+        "memory": 30.994323528167524,
+        "connections": 6
+      },
+      "forest": false,
+      "robust": false,
+      "static": false
+    },
+    {
+      "number": 262,
+      "service": "inventory",
+      "fault": null,
+      "metrics": {
+        "latency_ms": 23.186430394773375,
+        "error_rate": 0.011019558487485563,
+        "cpu": 20.368977715914404,
+        "memory": 34.844975862536636,
+        "connections": 3
+      },
+      "forest": false,
+      "robust": false,
+      "static": false
+    },
+    {
+      "number": 263,
+      "service": "payment",
+      "fault": "config",
+      "metrics": {
+        "latency_ms": 28.143078958342826,
+        "error_rate": 0.9948,
+        "cpu": 17.278938297696925,
+        "memory": 36.32037526709786,
+        "connections": 6
+      },
+      "forest": false,
+      "robust": true,
+      "static": true
+    },
+    {
+      "number": 264,
+      "service": "orders",
+      "fault": null,
+      "metrics": {
+        "latency_ms": 21.79280914232085,
+        "error_rate": 0.01222554181126511,
+        "cpu": 26.691605802099108,
+        "memory": 38.11903196251116,
+        "connections": 6
+      },
+      "forest": false,
+      "robust": false,
+      "static": false
+    },
+    {
+      "number": 265,
+      "service": "catalog",
+      "fault": null,
+      "metrics": {
+        "latency_ms": 24.289333958749882,
+        "error_rate": 0.012538978062109013,
+        "cpu": 27.09975546134111,
+        "memory": 28.98495928855298,
+        "connections": 4
+      },
+      "forest": false,
+      "robust": false,
+      "static": false
+    },
+    {
+      "number": 266,
+      "service": "inventory",
+      "fault": null,
+      "metrics": {
+        "latency_ms": 38.2236215790075,
+        "error_rate": 0.004238220275300617,
+        "cpu": 14.486422220267198,
+        "memory": 37.76079926111017,
+        "connections": 4
+      },
+      "forest": false,
+      "robust": false,
+      "static": false
+    },
+    {
+      "number": 267,
+      "service": "payment",
+      "fault": "dependency",
+      "metrics": {
+        "latency_ms": 398.4137,
+        "error_rate": 0.877,
+        "cpu": 22.089770838030923,
+        "memory": 28.941629738889198,
+        "connections": 4
+      },
+      "forest": false,
+      "robust": true,
+      "static": true
+    },
+    {
+      "number": 268,
+      "service": "orders",
+      "fault": null,
+      "metrics": {
+        "latency_ms": 34.08478009642022,
+        "error_rate": 0.004833919871653952,
+        "cpu": 16.020414445898723,
+        "memory": 30.302877025949645,
+        "connections": 4
+      },
+      "forest": false,
+      "robust": false,
+      "static": false
+    },
+    {
+      "number": 269,
+      "service": "catalog",
+      "fault": "http-errors",
+      "metrics": {
+        "latency_ms": 21.869384144777175,
+        "error_rate": 0.7752,
+        "cpu": 22.543326831431035,
+        "memory": 37.36502470906882,
+        "connections": 4
+      },
+      "forest": false,
+      "robust": true,
+      "static": true
+    },
+    {
+      "number": 270,
+      "service": "inventory",
+      "fault": null,
+      "metrics": {
+        "latency_ms": 36.98845015468467,
+        "error_rate": 0.008471144001435506,
+        "cpu": 21.627494949417162,
+        "memory": 32.360940381961726,
+        "connections": 6
+      },
+      "forest": false,
+      "robust": false,
+      "static": false
+    },
+    {
+      "number": 271,
+      "service": "payment",
+      "fault": null,
+      "metrics": {
+        "latency_ms": 22.48747645207319,
+        "error_rate": 0.00808252127493033,
+        "cpu": 11.07787810196444,
+        "memory": 31.633969070613176,
+        "connections": 3
+      },
+      "forest": false,
+      "robust": false,
+      "static": false
+    },
+    {
+      "number": 272,
+      "service": "orders",
+      "fault": null,
+      "metrics": {
+        "latency_ms": 26.50264751837786,
+        "error_rate": 0.010591421607142364,
+        "cpu": 26.289627641105586,
+        "memory": 29.676472226644506,
+        "connections": 5
+      },
+      "forest": false,
+      "robust": false,
+      "static": false
+    },
+    {
+      "number": 273,
+      "service": "catalog",
+      "fault": null,
+      "metrics": {
+        "latency_ms": 23.77230398066997,
+        "error_rate": 0.003974151731764426,
+        "cpu": 22.463281352880195,
+        "memory": 38.544029207531025,
+        "connections": 2
+      },
+      "forest": false,
+      "robust": false,
+      "static": false
+    },
+    {
+      "number": 274,
+      "service": "inventory",
+      "fault": null,
+      "metrics": {
+        "latency_ms": 27.365385672100203,
+        "error_rate": 0.0131882771803306,
+        "cpu": 21.212622570245887,
+        "memory": 39.13506360835788,
+        "connections": 4
+      },
+      "forest": false,
+      "robust": false,
+      "static": false
+    },
+    {
+      "number": 275,
+      "service": "payment",
+      "fault": null,
+      "metrics": {
+        "latency_ms": 32.162865803502555,
+        "error_rate": 0.008140922805050202,
+        "cpu": 15.619279086423742,
+        "memory": 34.675795667727826,
+        "connections": 4
+      },
+      "forest": false,
+      "robust": false,
+      "static": false
+    },
+    {
+      "number": 276,
+      "service": "orders",
+      "fault": "exception",
+      "metrics": {
+        "latency_ms": 27.188883579808262,
+        "error_rate": 0.8254,
+        "cpu": 25.517363755312644,
+        "memory": 37.1723233776672,
+        "connections": 5
+      },
+      "forest": false,
+      "robust": true,
+      "static": true
+    },
+    {
+      "number": 277,
+      "service": "catalog",
+      "fault": null,
+      "metrics": {
+        "latency_ms": 43.30292481188931,
+        "error_rate": 0.012485925976775582,
+        "cpu": 21.429868800723575,
+        "memory": 39.619748748943024,
+        "connections": 2
+      },
+      "forest": false,
+      "robust": false,
+      "static": false
+    },
+    {
+      "number": 278,
+      "service": "inventory",
+      "fault": "latency",
+      "metrics": {
+        "latency_ms": 246.3415,
+        "error_rate": 0.0003258609649006738,
+        "cpu": 25.822709929420682,
+        "memory": 29.645779354860586,
+        "connections": 3
+      },
+      "forest": false,
+      "robust": true,
+      "static": true
+    },
+    {
+      "number": 279,
+      "service": "payment",
+      "fault": null,
+      "metrics": {
+        "latency_ms": 40.29573719560628,
+        "error_rate": 0.01243535696142013,
+        "cpu": 18.80764724627077,
+        "memory": 33.26034817519334,
+        "connections": 4
+      },
+      "forest": false,
+      "robust": false,
+      "static": false
+    },
+    {
+      "number": 280,
+      "service": "orders",
+      "fault": null,
+      "metrics": {
+        "latency_ms": 34.30153394265647,
+        "error_rate": 0.0008486656088621568,
+        "cpu": 15.94298045427422,
+        "memory": 39.54727006142967,
+        "connections": 3
+      },
+      "forest": false,
+      "robust": false,
+      "static": false
+    }
+  ],
+  "raw_retrieval": [
+    {
+      "fault": "db-pool",
+      "rank": 1,
+      "service_only_guess": "db-pool",
+      "elapsed_ms": 5.737899999076035
+    },
+    {
+      "fault": "slow-query",
+      "rank": 1,
+      "service_only_guess": "slow-query",
+      "elapsed_ms": 4.752000000735279
+    },
+    {
+      "fault": "timeout",
+      "rank": 1,
+      "service_only_guess": "timeout",
+      "elapsed_ms": 4.311100001359591
+    },
+    {
+      "fault": "cpu",
+      "rank": 1,
+      "service_only_guess": "timeout",
+      "elapsed_ms": 4.2387000012240605
+    },
+    {
+      "fault": "memory",
+      "rank": 1,
+      "service_only_guess": "slow-query",
+      "elapsed_ms": 4.2840999994950835
+    },
+    {
+      "fault": "config",
+      "rank": 1,
+      "service_only_guess": "config",
+      "elapsed_ms": 4.1103000003204215
+    },
+    {
+      "fault": "dependency",
+      "rank": 1,
+      "service_only_guess": "config",
+      "elapsed_ms": 4.787800000485731
+    },
+    {
+      "fault": "http-errors",
+      "rank": 1,
+      "service_only_guess": "slow-query",
+      "elapsed_ms": 4.732800000056159
+    },
+    {
+      "fault": "exception",
+      "rank": 1,
+      "service_only_guess": "timeout",
+      "elapsed_ms": 4.571699999360135
+    },
+    {
+      "fault": "latency",
+      "rank": 1,
+      "service_only_guess": "db-pool",
+      "elapsed_ms": 4.3941000003542285
+    },
+    {
+      "fault": "db-pool",
+      "rank": 1,
+      "service_only_guess": "db-pool",
+      "elapsed_ms": 4.784099999596947
+    },
+    {
+      "fault": "slow-query",
+      "rank": 1,
+      "service_only_guess": "slow-query",
+      "elapsed_ms": 4.940400000123191
+    },
+    {
+      "fault": "timeout",
+      "rank": 1,
+      "service_only_guess": "timeout",
+      "elapsed_ms": 4.949600001054932
+    },
+    {
+      "fault": "cpu",
+      "rank": 1,
+      "service_only_guess": "timeout",
+      "elapsed_ms": 4.7843000011198455
+    },
+    {
+      "fault": "memory",
+      "rank": 1,
+      "service_only_guess": "slow-query",
+      "elapsed_ms": 4.644000000553206
+    },
+    {
+      "fault": "config",
+      "rank": 1,
+      "service_only_guess": "config",
+      "elapsed_ms": 4.640999999537598
+    },
+    {
+      "fault": "dependency",
+      "rank": 1,
+      "service_only_guess": "config",
+      "elapsed_ms": 4.531900000074529
+    },
+    {
+      "fault": "http-errors",
+      "rank": 1,
+      "service_only_guess": "slow-query",
+      "elapsed_ms": 4.616500000338419
+    },
+    {
+      "fault": "exception",
+      "rank": 1,
+      "service_only_guess": "timeout",
+      "elapsed_ms": 4.667900000640657
+    },
+    {
+      "fault": "latency",
+      "rank": 1,
+      "service_only_guess": "db-pool",
+      "elapsed_ms": 4.6661999986099545
+    },
+    {
+      "fault": "db-pool",
+      "rank": 1,
+      "service_only_guess": "db-pool",
+      "elapsed_ms": 4.8516000006202376
+    },
+    {
+      "fault": "slow-query",
+      "rank": 1,
+      "service_only_guess": "slow-query",
+      "elapsed_ms": 4.911699999865959
+    },
+    {
+      "fault": "timeout",
+      "rank": 1,
+      "service_only_guess": "timeout",
+      "elapsed_ms": 4.60430000021006
+    },
+    {
+      "fault": "cpu",
+      "rank": 1,
+      "service_only_guess": "timeout",
+      "elapsed_ms": 4.4447000000218395
+    },
+    {
+      "fault": "memory",
+      "rank": 1,
+      "service_only_guess": "slow-query",
+      "elapsed_ms": 4.361700001027202
+    },
+    {
+      "fault": "config",
+      "rank": 1,
+      "service_only_guess": "config",
+      "elapsed_ms": 4.405300000144052
+    },
+    {
+      "fault": "dependency",
+      "rank": 1,
+      "service_only_guess": "config",
+      "elapsed_ms": 4.1519000005791895
+    },
+    {
+      "fault": "http-errors",
+      "rank": 1,
+      "service_only_guess": "slow-query",
+      "elapsed_ms": 4.165599999396363
+    },
+    {
+      "fault": "exception",
+      "rank": 1,
+      "service_only_guess": "timeout",
+      "elapsed_ms": 4.723699999885866
+    },
+    {
+      "fault": "latency",
+      "rank": 1,
+      "service_only_guess": "db-pool",
+      "elapsed_ms": 4.6135000011418015
+    },
+    {
+      "fault": "db-pool",
+      "rank": 1,
+      "service_only_guess": "db-pool",
+      "elapsed_ms": 4.719600001408253
+    },
+    {
+      "fault": "slow-query",
+      "rank": 1,
+      "service_only_guess": "slow-query",
+      "elapsed_ms": 4.5291000005818205
+    },
+    {
+      "fault": "timeout",
+      "rank": 1,
+      "service_only_guess": "timeout",
+      "elapsed_ms": 4.630399998859502
+    },
+    {
+      "fault": "cpu",
+      "rank": 1,
+      "service_only_guess": "timeout",
+      "elapsed_ms": 4.595700000209035
+    },
+    {
+      "fault": "memory",
+      "rank": 1,
+      "service_only_guess": "slow-query",
+      "elapsed_ms": 4.59700000101293
+    },
+    {
+      "fault": "config",
+      "rank": 1,
+      "service_only_guess": "config",
+      "elapsed_ms": 4.796900000656024
+    },
+    {
+      "fault": "dependency",
+      "rank": 1,
+      "service_only_guess": "config",
+      "elapsed_ms": 4.684300000008079
+    },
+    {
+      "fault": "http-errors",
+      "rank": 1,
+      "service_only_guess": "slow-query",
+      "elapsed_ms": 4.392000000734697
+    },
+    {
+      "fault": "exception",
+      "rank": 1,
+      "service_only_guess": "timeout",
+      "elapsed_ms": 4.238400000758702
+    },
+    {
+      "fault": "latency",
+      "rank": 1,
+      "service_only_guess": "db-pool",
+      "elapsed_ms": 4.632900001524831
+    },
+    {
+      "fault": "db-pool",
+      "rank": 1,
+      "service_only_guess": "db-pool",
+      "elapsed_ms": 4.422400001203641
+    },
+    {
+      "fault": "slow-query",
+      "rank": 1,
+      "service_only_guess": "slow-query",
+      "elapsed_ms": 4.575999999360647
+    },
+    {
+      "fault": "timeout",
+      "rank": 1,
+      "service_only_guess": "timeout",
+      "elapsed_ms": 4.295999999158084
+    },
+    {
+      "fault": "cpu",
+      "rank": 1,
+      "service_only_guess": "timeout",
+      "elapsed_ms": 4.568299998936709
+    },
+    {
+      "fault": "memory",
+      "rank": 1,
+      "service_only_guess": "slow-query",
+      "elapsed_ms": 4.568600001221057
+    },
+    {
+      "fault": "config",
+      "rank": 1,
+      "service_only_guess": "config",
+      "elapsed_ms": 5.171499999050866
+    },
+    {
+      "fault": "dependency",
+      "rank": 1,
+      "service_only_guess": "config",
+      "elapsed_ms": 4.341600000770995
+    },
+    {
+      "fault": "http-errors",
+      "rank": 1,
+      "service_only_guess": "slow-query",
+      "elapsed_ms": 4.001600000265171
+    },
+    {
+      "fault": "exception",
+      "rank": 1,
+      "service_only_guess": "timeout",
+      "elapsed_ms": 4.006199998912052
+    },
+    {
+      "fault": "latency",
+      "rank": 1,
+      "service_only_guess": "db-pool",
+      "elapsed_ms": 3.8650999995297752
+    }
+  ]
+}

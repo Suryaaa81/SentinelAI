@@ -76,4 +76,3 @@ def row(record):
 def event(connection, incident_id, description):
     connection.execute("INSERT INTO timeline(incident_id,created,event) VALUES(?,?,?)",
                        (incident_id, now(), description))
-

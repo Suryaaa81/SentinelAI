@@ -3,6 +3,7 @@ import argparse
 import json
 import os
 import random
+import sys
 from pathlib import Path
 
 from .demo import normal
@@ -20,7 +21,17 @@ def main():
     serve.add_argument("--host", default="127.0.0.1", choices=("127.0.0.1", "0.0.0.0"))
     commands.add_parser("train")
     commands.add_parser("evaluate")
+    commands.add_parser("verify-profile")
     options = parser.parse_args()
+    if options.command == "verify-profile":
+        from .verification import validate_profile
+        try:
+            validate_profile(json.loads(sys.stdin.read(4096)))
+        except ValueError as error:
+            print(f"Payment profile check failed: {error}")
+            raise SystemExit(1) from error
+        print("Payment profile check passed")
+        return
     options.data.mkdir(parents=True, exist_ok=True)
     if options.command == "serve":
         from .server import run
@@ -38,4 +49,3 @@ def main():
 
 if __name__ == "__main__":
     main()
-

@@ -14,6 +14,7 @@ from .demo import SCENARIOS
 from .engine import Engine
 from .playbooks import search
 from .repository import diff, recent
+from .verification import docker_ready
 
 WEB = Path(__file__).parents[1] / "frontend"
 ASSETS = {"/": ("index.html", "text/html"), "/app.js": ("app.js", "text/javascript"),
@@ -94,9 +95,10 @@ def make_server(address, data, demo, token):
                 return {key: value for key, value in json.loads(report.read_text(encoding="utf-8")).items()
                         if not key.startswith("raw_")}
             if path == "/api/settings":
-                return {"demo_enabled": demo, "storage": "SQLite", "investigation": "Evidence rules",
+                return {"demo_enabled": demo, "storage": "SQLite", "investigation": ("Evidence rules with optional Ollama reranking"
+                                          if engine.ollama_model else "Evidence rules"),
                         "scenario_ids": list(SCENARIOS) if demo else [],
-                        "isolated_execution": "Unavailable"}
+                        "isolated_execution": "Available" if docker_ready() else "Unavailable"}
             if path == "/api/products":
                 with engine.store.connect() as connection:
                     return [dict(record) for record in connection.execute("SELECT * FROM products ORDER BY sku")]
@@ -106,27 +108,32 @@ def make_server(address, data, demo, token):
             if path in {"/api/simulate", "/api/reset"} and not demo:
                 raise PermissionError("Start the server in demo mode")
             if path == "/api/simulate":
-                return engine.simulate(payload.get("count", 1), payload.get("scenario"))
+                seed = payload.get("seed")
+                if seed is not None and (type(seed) is not int or not 0 <= seed <= 2**32 - 1):
+                    raise ValueError("Seed must be an unsigned 32-bit integer")
+                return engine.simulate(payload.get("count", 1), payload.get("scenario"), seed)
             if path == "/api/reset":
                 return engine.reset_demo()
             if path == "/api/telemetry":
                 result = engine.ingest(payload.get("service"), payload.get("metrics"),
                                        payload.get("message"), payload.get("trace_id"), source="live")
                 identifier = result["incident_id"]
-                if identifier and engine.get_incident(identifier)["status"] == "Detected":
-                    try:
-                        engine.investigate(identifier)
-                    except ValueError:
-                        # Another request may already have claimed this investigation.
-                        pass
+                if identifier:
+                    engine.investigate(identifier, automatic=True)
                 return result
             if path == "/api/orders":
                 return engine.order(payload.get("sku"), payload.get("quantity"))
-            match = re.fullmatch(r"/api/incidents/(\d{1,12})/(investigate|review)", path)
+            match = re.fullmatch(r"/api/incidents/(\d{1,12})/(investigate|review|validate-patch)", path)
             if match:
                 identifier = int(match.group(1))
                 if match.group(2) == "investigate":
                     return engine.investigate(identifier)
+                if match.group(2) == "validate-patch":
+                    if not demo:
+                        raise PermissionError("Start the server in demo mode")
+                    if payload.get("approved") is not True:
+                        raise ValueError("Explicit approval is required")
+                    return engine.validate_patch(identifier)
                 return engine.review(identifier, payload.get("action"))
             raise LookupError("Route not found")
 
@@ -147,11 +154,12 @@ def make_server(address, data, demo, token):
                         return
                     payload = self.get(url.path, parse_qs(url.query, max_num_fields=25))
                 else:
+                    payload = self.body()
                     provided = self.headers.get("Authorization", "").encode()
                     if not hmac.compare_digest(provided, b"Bearer " + token.encode()):
                         self.respond(401, {"error": "Operator token required"})
                         return
-                    payload = self.post(url.path, self.body())
+                    payload = self.post(url.path, payload)
                 self.respond(200, payload)
             except PermissionError as error:
                 self.respond(403, {"error": str(error)})
@@ -185,5 +193,3 @@ def run(options):
             server.serve_forever()
         except KeyboardInterrupt:
             pass
-
-

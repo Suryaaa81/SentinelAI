@@ -44,5 +44,3 @@ pre { white-space:pre-wrap; overflow-wrap:anywhere; }
 .skip:focus { top:8px; }
 :focus-visible { outline:2px solid var(--accent); outline-offset:3px; }
 @media(max-width:740px) { body { grid-template-columns:minmax(0,1fr); } aside { border-right:none; padding:14px; } .workspace,.aside-foot { display:none; } nav { display:flex; overflow:auto; margin-top:8px; white-space:nowrap; } main { padding-top:22px; } }
-
-

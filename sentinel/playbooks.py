@@ -61,4 +61,3 @@ def search(query, limit=5):
         keyword = len(overlap) / len(query_counts)
         matches.append({**entry, "score": round(.7 * cosine + .3 * keyword, 5)})
     return sorted(matches, key=lambda entry: (-entry["score"], entry["id"]))[:limit]
-

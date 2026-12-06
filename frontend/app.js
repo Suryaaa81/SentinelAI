@@ -63,8 +63,9 @@ function action(parent, label, callback, primary = false) {
     button.disabled = true;
     notice.textContent = "";
     try {
-      notice.textContent = await callback();
+      const message = await callback();
       await render(false);
+      notice.textContent = message;
     } catch (error) {
       notice.textContent = error.message;
     } finally {
@@ -191,6 +192,25 @@ async function incident(root, id) {
   }
   if (report?.verification) node("p", report.verification.join(" "), findings);
   if (report?.limitations) node("p", report.limitations.join(" "), findings).className = "muted";
+  if (report?.patch) {
+    const patch = section(root, "Fix validation");
+    node("p", report.patch.explanation, patch);
+    node("p", report.patch.side_effects, patch).className = "muted";
+    node("pre", report.patch.diff, patch);
+    if (report.patch.verification) {
+      node("p", "Verification · " + report.patch.verification.status, patch);
+      node("pre", report.patch.verification.output, patch);
+    }
+    const configuration = await api("settings");
+    if (configuration.isolated_execution !== "Available") {
+      node("p", "Isolated execution requires Docker and a locally built sentinelai-local image.", patch);
+    } else if (record.status === "Awaiting Review" && report.patch.diff) {
+      action(patch, "Approve and run isolated check", async () => {
+        const result = await api("incidents/" + id + "/validate-patch", { approved: true });
+        return "Verification · " + result.status;
+      }, true);
+    }
+  }
   chart(section(root, "Incident latency"), entries);
   signals(section(root, "Supporting logs"), entries);
   table(section(root, "Timeline"), ["Time", "Event"],
